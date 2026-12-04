@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17161d">
+  <title>Pass the Bowl · Lucy’s Room</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/rapier.js"></script>
+  <script defer src="lucy-room/room.js"></script>
+  <script defer src="table.js"></script>
+  <script defer src="table-3d.js"></script>
+  <script defer src="camera.js"></script>
+  <script defer src="captions.js"></script>
+  <script defer src="standing-captions.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body data-default-track="standing">
+<main>
+  <header>
+    <div class="identity"><span class="room-name">Lucy’s Room</span><h1>Pass the <em>bowl.</em></h1></div>
+    <div class="tools">
+      <button id="explore" type="button" aria-pressed="false" disabled>Look around</button>
+      <button id="sound" type="button" aria-pressed="true"><span class="note" aria-hidden="true">♫</span> <span id="sound-text">Sound on</span></button>
+    </div>
+  </header>
+  <section id="playfield" aria-label="Table in Lucy’s Room">
+    <canvas id="table" tabindex="0" aria-label="The 3D supper table. Use the arrow keys, WASD, or touch to guide the bowl to Marisol’s green saucer."></canvas>
+    <canvas id="flat-table" width="1000" height="420" tabindex="0" aria-label="Overhead supper table" hidden></canvas>
+    <div class="setting"><span id="stage">Table 1 of 3</span><span id="table-name">The first setting</span></div>
+    <div id="notice" role="group" aria-label="Table action">
+      <p id="notice-text" role="status">Setting the table in Lucy’s Room…</p>
+      <button id="action" type="button" disabled>Serve the bowl</button>
+    </div>
+    <p id="toast" class="toast" role="status" hidden></p>
+  </section>
+  <section class="console" aria-label="Game controls">
+    <div class="instructions"><div class="keypad" aria-label="Directions">
+      <button data-dir="left" aria-label="Left">←</button><button data-dir="up" aria-label="Up">↑</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button>
+    </div><span id="hint">Tilt with arrows, WASD, or drag.</span></div>
+    <div class="utility"><button id="pause" disabled>Pause</button><button id="reset" disabled>Reset bowl</button></div>
+  </section>
+  <footer>
+    <div class="track"><span class="record" aria-hidden="true"></span><div>
+      <div class="songs" role="group" aria-label="Choose a song">
+        <button class="song" type="button" data-track="rice" data-audio="while-the-rice-is-warm.mp3" data-film="while-the-rice-is-warm.mp4" aria-pressed="false">While the Rice Is Warm</button>
+        <button class="song" type="button" data-track="standing" data-audio="/music/i-will-stay-standing/i-will-stay-standing-r2.mp3?v=3d-1" data-film="/music/i-will-stay-standing/i-will-stay-standing-r2.mp4?v=3d-1" aria-pressed="false">I Will Stay Standing</button>
+      </div>
+      <div id="lyric"></div>
+    </div></div>
+    <div class="links">
+      <button id="watch" type="button">Watch lyric video</button>
+      <button id="watch-chorus" type="button" data-film="/music/i-will-stay-standing/pass-the-bowl-chorus.mp4?v=3d-1">Watch short chorus</button>
+      <a id="save-song" download>Save song</a>
+      <a href="/music/i-will-stay-standing/pass-the-bowl-chorus.mp3?v=3d-1" download>Save short chorus</a>
+      <a href="/music/i-will-stay-standing/">Song page</a>
+      <a href="https://dhilipsiva.dev/rights-nobody-has-to-earn/">Read the book</a>
+    </div>
+  </footer>
+  <dialog id="media" aria-labelledby="media-title">
+    <div class="media-bar"><h2 id="media-title">While the Rice Is Warm</h2><button id="close-media" type="button">Back to table</button></div>
+    <video id="film" controls playsinline preload="none"></video>
+  </dialog>
+  <audio id="music" preload="metadata" loop></audio>
+</main>
+</body>
+</html>

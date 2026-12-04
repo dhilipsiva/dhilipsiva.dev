@@ -24,4 +24,4 @@ it reaches its limits.
 records locally against the formal design. The complete reader works without JavaScript. The
 companion's results describe the supplied records and rules; they are not observations of a working society.
 
-[Listen to “I Will Stay Standing”](@/music/i-will-stay-standing/index.md), an English song inspired by the book, or watch its illustrated lyric film.
+[Listen to “I Will Stay Standing”](@/music/i-will-stay-standing/index.md), an English song inspired by the book, or watch its 3D lyric film.
