@@ -10,6 +10,7 @@ featured = false
 link = "/rights-nobody-has-to-earn/"
 action_label = "Explore the companion"
 reader_link = "/rights-nobody-has-to-earn/read/"
+song_page = "@/music/i-will-stay-standing/index.md"
 blurb = "Rights begin with personhood. Book 1 explores an unconditional floor, ordinary freedom, and public power that must answer to those it affects."
 +++
 
@@ -22,3 +23,5 @@ it reaches its limits.
 [explore the companion](/rights-nobody-has-to-earn/), where you can choose a person and execute selected
 records locally against the formal design. The complete reader works without JavaScript. The
 companion's results describe the supplied records and rules; they are not observations of a working society.
+
+[Listen to “I Will Stay Standing”](@/music/i-will-stay-standing/index.md), an English song inspired by the book, or watch its illustrated lyric film.
