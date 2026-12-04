@@ -4,10 +4,10 @@ description = "An English song from The Rights Nobody Has to Earn. At the supper
 template = "song.html"
 
 [extra]
-audio = "i-will-stay-standing.mp3"
-film = "i-will-stay-standing.mp4"
+audio = "i-will-stay-standing-r2.mp3"
+film = "i-will-stay-standing-r2.mp4"
 poster = "film-poster.webp"
-captions = "lyrics.vtt"
+captions = "lyrics-r2.vtt"
 +++
 
 My spoon goes round the chipped blue bowl.\
@@ -21,8 +21,8 @@ Who said that I would bow my head?\
 I will stay standing. You sing lead.
 
 A silver thread runs through my hair.\
-That boy has brought a battered drum.\
-My knees can shake and keep the time.\
+The boy taps twice on his old drum.\
+I tap my foot to match his beat.\
 He lifts his hands. The room goes still.
 
 Pass the bowl while the rice is warm.\
