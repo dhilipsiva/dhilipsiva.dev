@@ -18,11 +18,19 @@
 .song-players figcaption { margin-bottom: 8px; color: var(--text-strong); font-family: var(--font-display); }
 .song-players :is(audio, video) { display: block; width: 100%; }
 .song-players video { height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: #17151b; }
+.song-players [hidden] { display: none; }
+.stage-screen { position: relative; margin-top: 12px; }
+.stage-screen canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #17151b; border-radius: var(--radius-md); }
+.stage-caption { position: absolute; inset: auto 4% 5%; margin: 0; text-align: center; pointer-events: none; }
+.stage-caption span:not(:empty) { padding: .15em .5em; color: white; background: #17151be8; border-radius: 4px; font: 600 clamp(.9rem, 3vw, 1.45rem)/1.5 var(--font-sans); box-decoration-break: clone; }
+.stage-status:not(:empty) { margin: 8px 0 0; color: var(--text-muted); }
+.stage-status:empty { display: none; }
 .song-downloads { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>
 {% endblock head_extra %}
 
 {% block content %}
+{% set visual_query = "?v=" ~ page.extra.visual_revision %}
 <div class="container container--read">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">home</a><span class="sep">/</span>
@@ -32,28 +40,39 @@
     <header class="article-head song-head">
       <h1>{{ page.title }}</h1>
       <p class="lead">{{ page.description }}</p>
-      <a class="song-cover" href="cover.jpg" aria-label="Open full-size single cover (3000 × 3000)">
-        <img src="cover.webp?w=300" width="300" height="300" alt="Single cover with a steaming rice bowl and a hand drum">
+      <a class="song-cover" href="cover.jpg{{ visual_query }}" aria-label="Open full-size 3D cover artwork (3000 × 3000)">
+        <img src="cover.webp?w=300&amp;v={{ page.extra.visual_revision }}" width="300" height="300" alt="Nell holds a spoon above a blue-green bowl of rice, beside the boy’s rope-laced drum.">
       </a>
     </header>
     <div class="song-players">
       <figure>
-        <figcaption id="recording">Listen to the song · 1:20</figcaption>
-        <audio controls preload="none" aria-labelledby="recording" src="{{ page.extra.audio }}">
-          <a href="{{ page.extra.audio }}">Listen to the MP3</a>
+        <figcaption id="recording">Listen to the song · {{ page.extra.duration }}</figcaption>
+        <audio controls preload="none" aria-labelledby="recording" src="{{ page.extra.audio }}{{ visual_query }}">
+          <a href="{{ page.extra.audio }}{{ visual_query }}">Listen to the MP3</a>
         </audio>
       </figure>
+      <div id="animated-stage" data-revision="{{ page.extra.visual_revision }}" hidden>
+        <button id="stage-toggle" class="q-btn q-btn--secondary" type="button" aria-controls="stage-screen" aria-expanded="false">Play animated 3D scene</button>
+        <p id="stage-status" class="stage-status" role="status"></p>
+        <div id="stage-screen" class="stage-screen" hidden>
+          <canvas width="960" height="540" role="img" aria-label="Nell, the narrator and the drummer performing at the supper table"></canvas>
+          <p class="stage-caption"><span id="stage-caption"></span></p>
+        </div>
+      </div>
       <figure>
-        <figcaption id="film">Watch the illustrated lyric film</figcaption>
-        <video controls playsinline preload="none" aria-labelledby="film" poster="{{ page.extra.poster }}" width="1920" height="1080">
-          <source src="{{ page.extra.film }}" type="video/mp4">
-          <track kind="captions" src="{{ page.extra.captions }}" srclang="en" label="English lyrics">
-          <a href="{{ page.extra.film }}">Watch the MP4</a>
+        <figcaption id="film">Watch the 3D lyric film</figcaption>
+        <video controls playsinline preload="none" aria-labelledby="film" poster="{{ page.extra.poster }}{{ visual_query }}" width="1280" height="720">
+          <source src="{{ page.extra.film }}{{ visual_query }}" type="video/mp4">
+          <track kind="captions" src="{{ page.extra.captions }}{{ visual_query }}" srclang="en" label="English lyrics">
+          <a href="{{ page.extra.film }}{{ visual_query }}">Watch the 3D film</a>
         </video>
+        <p class="song-downloads"><a href="pass-the-bowl-chorus.mp4{{ visual_query }}">Watch the short chorus</a>
+          <a href="pass-the-bowl-chorus.mp3{{ visual_query }}" download>Download chorus MP3</a></p>
       </figure>
       <p class="song-downloads">
-        <a class="q-btn q-btn--secondary q-btn--sm" href="{{ page.extra.audio }}" download>Download MP3</a>
-        <a class="q-btn q-btn--secondary q-btn--sm" href="cover.jpg" download="i-will-stay-standing-cover.jpg">Download cover (3000 × 3000)</a>
+        <a class="q-btn q-btn--secondary q-btn--sm" href="{{ page.extra.audio }}{{ visual_query }}" download>Download MP3</a>
+        <a class="q-btn q-btn--secondary q-btn--sm" href="cover.jpg{{ visual_query }}" download="i-will-stay-standing-cover.jpg">Download cover (3000 × 3000)</a>
+        <a class="q-btn q-btn--secondary q-btn--sm" href="/music/pass-the-bowl/">Play at Lucy’s table</a>
       </p>
     </div>
     <section class="prose" aria-labelledby="lyrics">
@@ -65,5 +84,5 @@
     </footer>
   </article>
 </div>
-<script type="module" src="playback.js"></script>
+<script type="module" src="playback.js{{ visual_query }}"></script>
 {% endblock content %}

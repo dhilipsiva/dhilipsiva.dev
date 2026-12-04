@@ -1,0 +1,18 @@
+window.StandingCaptions = [
+  [4.444, 8.606, "They wrote one line when Nell was born."],
+  [8.978, 13.022, "No other name was on the page."],
+  [13.489, 17.500, "No child should have to ask for food."],
+  [17.844, 21.978, "I set the spoon in Nell's small hand."],
+  [22.222, 26.439, "Pass the bowl while the rice is warm."],
+  [26.667, 30.861, "Pull up a chair. Nell, this one's yours."],
+  [31.111, 35.278, "She takes one bite, then takes one more."],
+  [35.556, 39.789, "I will stay standing by your side."],
+  [40.000, 44.161, "Nell hums a tune between two bites."],
+  [44.533, 48.578, "The boy taps twice on his old drum."],
+  [49.044, 53.056, "I tap my foot to match his beat."],
+  [53.400, 57.533, "Nell sings it back. We learn her song."],
+  [57.778, 61.994, "Pass the bowl while the rice is warm."],
+  [62.222, 66.417, "Pull up a chair out of the storm."],
+  [66.667, 70.833, "Who has to earn a place to eat?"],
+  [71.111, 75.367, "No one, love. Sit here by me."],
+];
