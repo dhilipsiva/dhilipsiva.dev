@@ -7,7 +7,8 @@
 .song-head { display: grid; grid-template: "title cover" auto "lead cover" auto / 1fr 136px; gap: 10px var(--space-5); align-items: center; }
 .song-head h1 { grid-area: title; align-self: end; margin: 0; }
 .song-head .lead { grid-area: lead; align-self: start; margin: 0; }
-.song-head img { grid-area: cover; width: 100%; height: auto; border-radius: var(--radius-md); }
+.song-head .song-cover { grid-area: cover; }
+.song-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
 @media (max-width: 560px) {
   .song-head { grid-template: "title cover" auto "lead lead" auto / 1fr 88px; }
   .song-head h1 { align-self: center; }
@@ -17,6 +18,7 @@
 .song-players figcaption { margin-bottom: 8px; color: var(--text-strong); font-family: var(--font-display); }
 .song-players :is(audio, video) { display: block; width: 100%; }
 .song-players video { height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: #17151b; }
+.song-downloads { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>
 {% endblock head_extra %}
 
@@ -30,7 +32,9 @@
     <header class="article-head song-head">
       <h1>{{ page.title }}</h1>
       <p class="lead">{{ page.description }}</p>
-      <img src="cover.webp" width="384" height="384" alt="Single cover with a steaming rice bowl and a hand drum">
+      <a class="song-cover" href="cover.jpg" aria-label="Open full-size single cover (3000 × 3000)">
+        <img src="cover.webp?w=300" width="300" height="300" alt="Single cover with a steaming rice bowl and a hand drum">
+      </a>
     </header>
     <div class="song-players">
       <figure>
@@ -47,7 +51,10 @@
           <a href="{{ page.extra.film }}">Watch the MP4</a>
         </video>
       </figure>
-      <p><a class="q-btn q-btn--secondary q-btn--sm" href="{{ page.extra.audio }}" download>Download MP3</a></p>
+      <p class="song-downloads">
+        <a class="q-btn q-btn--secondary q-btn--sm" href="{{ page.extra.audio }}" download>Download MP3</a>
+        <a class="q-btn q-btn--secondary q-btn--sm" href="cover.jpg" download="i-will-stay-standing-cover.jpg">Download cover (3000 × 3000)</a>
+      </p>
     </div>
     <section class="prose" aria-labelledby="lyrics">
       <h2 id="lyrics">Lyrics</h2>
