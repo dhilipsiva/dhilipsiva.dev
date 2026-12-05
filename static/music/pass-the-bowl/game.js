@@ -8,7 +8,7 @@
   const action = get("action");
   const music = get("music");
   const songButtons = Array.from(document.querySelectorAll("[data-track]"));
-  const words = {rice: window.SongCaptions, standing: window.StandingCaptions};
+  const words = {rice: window.SongCaptions, standing: window.StandingCaptions, floor: window.FloorCaptions};
   const songs = Object.fromEntries(songButtons.map(button => [
     button.dataset.track, {
       file: button.dataset.audio, film: button.dataset.film,

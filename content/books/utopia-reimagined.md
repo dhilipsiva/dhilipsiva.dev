@@ -11,6 +11,7 @@ link = "/rights-nobody-has-to-earn/"
 action_label = "Explore the companion"
 reader_link = "/rights-nobody-has-to-earn/read/"
 song_page = "@/music/i-will-stay-standing/index.md"
+extended_song_page = "@/music/i-will-stay-standing-floor/index.md"
 blurb = "Rights begin with personhood. Book 1 explores an unconditional floor, ordinary freedom, and public power that must answer to those it affects."
 +++
 
@@ -24,4 +25,4 @@ it reaches its limits.
 records locally against the formal design. The complete reader works without JavaScript. The
 companion's results describe the supplied records and rules; they are not observations of a working society.
 
-[Listen to “I Will Stay Standing”](@/music/i-will-stay-standing/index.md), an English song inspired by the book, or watch its 3D lyric film.
+Listen to [“I Will Stay Standing,” the original single](@/music/i-will-stay-standing/index.md), or follow Nell from supper to school in [“The Floor,” the extended version](@/music/i-will-stay-standing-floor/index.md). Both recordings have a 3D lyric film.

@@ -15,9 +15,9 @@ film.addEventListener("play", () => {
   if (opened) closeStage();
 });
 
-function asset(name) {
-  const url = new URL(name, location.href);
-  url.searchParams.set("v", panel.dataset.revision);
+function asset(name, base = import.meta.url, revision = "3d-1") {
+  const url = new URL(name, base);
+  url.searchParams.set("v", revision);
   return url.href;
 }
 
@@ -63,7 +63,7 @@ async function openStage() {
   try {
     loading ??= import(asset("stage.js"))
       .then(module => module.createStage(canvas, recording, {
-        modelURL: asset("standing.glb"), wasmURL: asset("pose.wasm"),
+        modelURL: asset(panel.dataset.model || "standing.glb", location.href, panel.dataset.revision), wasmURL: asset("pose.wasm"),
         onFrame: updateCaption, onFailure: stageFailed
       }))
       .then(result => (stage = result));

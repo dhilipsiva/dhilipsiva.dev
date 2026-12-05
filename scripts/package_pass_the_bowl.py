@@ -8,29 +8,36 @@ from urllib.parse import urlencode
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SONG = "music/i-will-stay-standing/"
+SINGLE = "music/i-will-stay-standing/"
+FLOOR = "music/i-will-stay-standing-floor/"
 FILES = (
-    "style.css", "game.js", "captions.js", "standing-captions.js", "table.js", "table-3d.js", "camera.js",
+    "style.css", "game.js", "captions.js", "standing-captions.js", "floor-captions.js", "table.js", "table-3d.js", "camera.js",
     "lucy-room/room.js", "lucy-room/NOTICES.txt", "vendor/rapier.js", "vendor/RAPIER-LICENSE.txt",
     "while-the-rice-is-warm.mp3", "while-the-rice-is-warm.mp4",
 )
 
 
-def package(dist):
-    page = (ROOT / "content" / SONG / "index.md").read_text(encoding="utf-8")
+def edition_assets(route, name):
+    page = (ROOT / "content" / route / "index.md").read_text(encoding="utf-8")
     media = tomllib.loads(page.split("+++", 2)[1])["extra"]
     revision = urlencode({"v": media["visual_revision"]})
-    site_urls = {
-        "i-will-stay-standing.mp3": media["audio"],
-        "i-will-stay-standing.mp4": media["film"],
-        "pass-the-bowl-chorus.mp3": "pass-the-bowl-chorus.mp3",
-        "pass-the-bowl-chorus.mp4": "pass-the-bowl-chorus.mp4",
+    return {
+        f"{name}.{ext}": f"/{route}{media[key]}?{revision}"
+        for ext, key in (("mp3", "audio"), ("mp4", "film"))
     }
+
+
+def package(dist):
+    site_urls = edition_assets(SINGLE, "i-will-stay-standing")
+    site_urls.update(edition_assets(FLOOR, "i-will-stay-standing-floor"))
+    for ext in ("mp3", "mp4"):
+        name = f"pass-the-bowl-chorus.{ext}"
+        site_urls[name] = f"/{SINGLE}{name}?v=3d-1"
     html = (dist / "index.html").read_text(encoding="utf-8")
     attrs = {'data-default-track="rice"': 'data-default-track="standing"'}
     for local, published in site_urls.items():
-        attrs[f'"{local}"'] = '"' + escape(f"/{SONG}{published}?{revision}", quote=True) + '"'
-    attrs['"https://dhilipsiva.dev/music/i-will-stay-standing/"'] = f'"/{SONG}"'
+        attrs[f'"{local}"'] = '"' + escape(published, quote=True) + '"'
+    attrs['"https://dhilipsiva.dev/music/i-will-stay-standing/"'] = f'"/{SINGLE}"'
     for old, new in attrs.items():
         if html.count(old) != 1:
             raise ValueError(f"Expected one {old} in the source game page.")

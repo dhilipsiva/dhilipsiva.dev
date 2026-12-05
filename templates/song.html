@@ -31,6 +31,7 @@
 
 {% block content %}
 {% set visual_query = "?v=" ~ page.extra.visual_revision %}
+{% set shared = "/music/i-will-stay-standing/" %}
 <div class="container container--read">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">home</a><span class="sep">/</span>
@@ -40,22 +41,25 @@
     <header class="article-head song-head">
       <h1>{{ page.title }}</h1>
       <p class="lead">{{ page.description }}</p>
-      <a class="song-cover" href="cover.jpg{{ visual_query }}" aria-label="Open full-size 3D cover artwork (3000 × 3000)">
-        <img src="cover.webp?w=300&amp;v={{ page.extra.visual_revision }}" width="300" height="300" alt="Nell holds a spoon above a blue-green bowl of rice, beside the boy’s rope-laced drum.">
+      <a class="song-cover" href="{{ shared }}cover.jpg?v=3d-1" aria-label="Open full-size 3D cover artwork (3000 × 3000)">
+        <img src="{{ shared }}cover.webp?w=300&amp;v=3d-1" width="300" height="300" alt="Nell holds a spoon above a blue-green bowl of rice, beside the boy’s rope-laced drum.">
       </a>
     </header>
     <div class="song-players">
+      <nav class="song-downloads" aria-label="Other recording">
+        <a href="{{ page.extra.other_recording_url }}">{{ page.extra.other_recording_label }}</a>
+      </nav>
       <figure>
         <figcaption id="recording">Listen to the song · {{ page.extra.duration }}</figcaption>
         <audio controls preload="none" aria-labelledby="recording" src="{{ page.extra.audio }}{{ visual_query }}">
           <a href="{{ page.extra.audio }}{{ visual_query }}">Listen to the MP3</a>
         </audio>
       </figure>
-      <div id="animated-stage" data-revision="{{ page.extra.visual_revision }}" hidden>
+      <div id="animated-stage" data-model="{{ page.extra.model }}" data-revision="{{ page.extra.visual_revision }}" hidden>
         <button id="stage-toggle" class="q-btn q-btn--secondary" type="button" aria-controls="stage-screen" aria-expanded="false">Play animated 3D scene</button>
         <p id="stage-status" class="stage-status" role="status"></p>
         <div id="stage-screen" class="stage-screen" hidden>
-          <canvas width="960" height="540" role="img" aria-label="Nell, the narrator and the drummer performing at the supper table"></canvas>
+          <canvas width="960" height="540" role="img" aria-label="Nell, the narrator and the drummer in the animated performance"></canvas>
           <p class="stage-caption"><span id="stage-caption"></span></p>
         </div>
       </div>
@@ -66,13 +70,15 @@
           <track kind="captions" src="{{ page.extra.captions }}{{ visual_query }}" srclang="en" label="English lyrics">
           <a href="{{ page.extra.film }}{{ visual_query }}">Watch the 3D film</a>
         </video>
+        {% if page.extra.short_chorus %}
         <p class="song-downloads"><a href="pass-the-bowl-chorus.mp4{{ visual_query }}">Watch the short chorus</a>
           <a href="pass-the-bowl-chorus.mp3{{ visual_query }}" download>Download chorus MP3</a></p>
+        {% endif %}
       </figure>
       <p class="song-downloads">
         <a class="q-btn q-btn--secondary q-btn--sm" href="{{ page.extra.audio }}{{ visual_query }}" download>Download MP3</a>
-        <a class="q-btn q-btn--secondary q-btn--sm" href="cover.jpg{{ visual_query }}" download="i-will-stay-standing-cover.jpg">Download cover (3000 × 3000)</a>
-        <a class="q-btn q-btn--secondary q-btn--sm" href="/music/pass-the-bowl/">Play at Lucy’s table</a>
+        <a class="q-btn q-btn--secondary q-btn--sm" href="{{ shared }}cover.jpg?v=3d-1" download="i-will-stay-standing-cover.jpg">Download cover (3000 × 3000)</a>
+        <a class="q-btn q-btn--secondary q-btn--sm" href="{{ page.extra.table_url }}">Play at Lucy’s table</a>
       </p>
     </div>
     <section class="prose" aria-labelledby="lyrics">
@@ -84,5 +90,5 @@
     </footer>
   </article>
 </div>
-<script type="module" src="playback.js{{ visual_query }}"></script>
+<script type="module" src="{{ shared }}playback.js?v=editions-1"></script>
 {% endblock content %}
