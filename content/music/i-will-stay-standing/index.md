@@ -10,6 +10,11 @@ poster = "film-poster.webp"
 captions = "lyrics-r2.vtt"
 visual_revision = "3d-1"
 duration = "1:20"
+model = "standing.glb"
+short_chorus = true
+table_url = "/music/pass-the-bowl/"
+other_recording_url = "/music/i-will-stay-standing-floor/"
+other_recording_label = "The Floor · extended version"
 +++
 
 They wrote one line when Nell was born.\
