@@ -4,7 +4,7 @@ description = "What dhilipsiva is focused on right now — building, writing, re
 template = "now.html"
 
 [extra]
-last_updated = "2026-06-12"
+last_updated = "2026-12-11"
 
 [[extra.sections]]
 label = "building"
@@ -16,8 +16,8 @@ items = [
 [[extra.sections]]
 label = "writing"
 items = [
-  "**The Fixed Point of Thought** — drafting chapters in the open.",
-  "Outlining **Utopia, Reimagined**.",
+  "**Ultimate Neuro-Symbolic Reasoning for AI Engineers** (Orange AVA) — *Auditable Reasoning Engines with Logic, Proof Traces, and WebAssembly*, using Nibli as the running case study.",
+  "**The Rights Nobody Has to Earn** — a constitutional design with its formal claims made executable in Nibli. [Read online](/rights-nobody-has-to-earn/read/).",
 ]
 
 [[extra.sections]]

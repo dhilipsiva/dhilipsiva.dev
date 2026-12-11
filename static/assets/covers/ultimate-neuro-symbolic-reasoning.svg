@@ -1,0 +1,29 @@
+<svg width="336" height="480" viewBox="0 0 336 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Book cover: Ultimate Neuro-Symbolic Reasoning for AI Engineers">
+  <defs>
+    <pattern id="grid-ns" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#20202C" stroke-width="1"></path>
+    </pattern>
+  </defs>
+  <rect width="336" height="480" fill="#0B0B10"></rect>
+  <rect width="336" height="480" fill="url(#grid-ns)" opacity="0.6"></rect>
+  <rect x="0.5" y="0.5" width="335" height="479" fill="none" stroke="#2A2A38"></rect>
+
+  <rect x="0" y="0" width="6" height="480" fill="#F2542D"></rect>
+
+  <text x="34" y="58" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="2.5" fill="#908F9A">// ORANGE AVA</text>
+  <text x="34" y="78" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="2.2" fill="#38E3A6">NIBLI · LOGIC · WASM</text>
+
+  <text x="34" y="168" font-family="'IBM Plex Mono',monospace" font-size="22" fill="#F2542D">∀x (Dog(x) →</text>
+  <text x="34" y="198" font-family="'IBM Plex Mono',monospace" font-size="22" fill="#38E3A6">  Animal(x))</text>
+  <text x="34" y="226" font-family="'IBM Plex Mono',monospace" font-size="14" fill="#908F9A">⊢ proof trace</text>
+
+  <text x="34" y="290" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="26" letter-spacing="-0.6" fill="#F4F3EF">Ultimate</text>
+  <text x="34" y="320" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="26" letter-spacing="-0.6" fill="#F2542D">Neuro-Symbolic</text>
+  <text x="34" y="350" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="26" letter-spacing="-0.6" fill="#F4F3EF">Reasoning for</text>
+  <text x="34" y="380" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="26" letter-spacing="-0.6" fill="#F4F3EF">AI Engineers</text>
+
+  <text x="34" y="408" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="#908F9A">Auditable Reasoning Engines with Logic,</text>
+  <text x="34" y="424" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="#908F9A">Proof Traces, and WebAssembly</text>
+
+  <text x="34" y="458" font-family="'IBM Plex Mono',monospace" font-size="12" letter-spacing="2" fill="#908F9A">DHILIPSIVA</text>
+</svg>

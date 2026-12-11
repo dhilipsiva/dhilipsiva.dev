@@ -26,3 +26,5 @@ records locally against the formal design. The complete reader works without Jav
 companion's results describe the supplied records and rules; they are not observations of a working society.
 
 Listen to [“I Will Stay Standing,” the original single](@/music/i-will-stay-standing/index.md), or follow Nell from supper to school in [“The Floor,” the extended version](@/music/i-will-stay-standing-floor/index.md). Both recordings have a 3D lyric film.
+
+The executable constitution runs on [Nibli](/things-i-built/nibli/), the symbolic reasoning engine that is also the running case study in my technical book, [*Ultimate Neuro-Symbolic Reasoning for AI Engineers*](/books/ultimate-neuro-symbolic-reasoning/) (Orange AVA).

@@ -7,5 +7,5 @@ page_template = "books/single.html"
 generate_feeds = false
 
 [extra]
-intro = "Books I'm writing, and books that rearranged how I think — symbolic reasoning, WebAssembly, and utopias re-derived from first principles."
+intro = "Books I'm writing, books I helped ship, and books that rearranged how I think — neuro-symbolic reasoning, constitutional design, and WebAssembly."
 +++

@@ -78,11 +78,11 @@
 
   "books": {
     "authored": [
-      { "title": "The Fixed Point of Thought", "status": "in progress", "cover": "/assets/covers/fixed-point-of-thought.svg",
-        "blurb": "A book on symbolic reasoning for builders — the ideas behind nibli: how logic, recursion, and self-reference become real, running systems. Equal parts Gödel, Rust, and lab notebook. (Working title; drafting in the open.)",
-        "url": "/books/the-fixed-point-of-thought/" },
-      { "title": "Utopia, Reimagined", "status": "upcoming",
-        "blurb": "Optimistic nihilism applied to coordination, economics, and freedom — a from-first-principles re-derivation of what a good society could compute.",
+      { "title": "Ultimate Neuro-Symbolic Reasoning for AI Engineers", "status": "forthcoming", "publisher": "Orange AVA", "cover": "/assets/covers/ultimate-neuro-symbolic-reasoning.svg",
+        "blurb": "Auditable Reasoning Engines with Logic, Proof Traces, and WebAssembly (Orange AVA). Uses Nibli as the running case study — from a three-line syllogism to GDPR consent, polypharmacy review, and browser WebAssembly.",
+        "url": "/books/ultimate-neuro-symbolic-reasoning/" },
+      { "title": "The Rights Nobody Has to Earn", "status": "in progress",
+        "blurb": "Rights begin with personhood. A constitutional design for an unconditional floor, ordinary freedom, and accountable public power, with its formal claims made executable in Nibli.",
         "url": "/books/utopia-reimagined/" }
     ],
     "contributed": [
@@ -134,11 +134,11 @@
   },
 
   "now": {
-    "updated": "2026-06",
+    "updated": "2026-12",
     "items": [
       { "k": "building", "v": "nibli — a hallucination firewall; retrofitting symbolic reasoning for the LLM era" },
       { "k": "building", "v": "this website — fine-tuned twins + the live nibli demo, the whole AI stack in your tab; source is open" },
-      { "k": "writing", "v": "The Fixed Point of Thought (working title)" },
+      { "k": "writing", "v": "Ultimate Neuro-Symbolic Reasoning for AI Engineers (Orange AVA) & The Rights Nobody Has to Earn" },
       { "k": "reading", "v": "Gödel, Escher, Bach (again)" },
       { "k": "tinkering", "v": "local LLMs — mlx_lm on the MacBook, fine-tuned twins on the 5090 (you're talking to one)" },
       { "k": "role", "v": "Technical Architect @ STGI" }

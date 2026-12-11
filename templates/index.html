@@ -104,7 +104,7 @@
         <h3 class="feat-book__title">{{ book.title }}</h3>
         <p class="feat-book__blurb">{{ book.extra.blurb | default(value=book.description) }}</p>
         <div class="row">
-          <a class="q-btn q-btn--primary" href="{{ book.extra.link | default(value=book.permalink) }}">Read a chapter</a>
+          <a class="q-btn q-btn--primary" href="{{ book.extra.link | default(value=book.permalink) }}">{{ book.extra.action_label | default(value="About the book") }}</a>
           <a class="q-btn q-btn--ghost" href="/books/">All books →</a>
         </div>
       </div>

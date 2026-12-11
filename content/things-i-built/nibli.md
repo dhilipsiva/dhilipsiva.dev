@@ -42,5 +42,6 @@ truth. Like Lean or Coq — garbage premises in, garbage conclusions out, but th
 valid.
 
 **[Try it live at /nibli](/nibli/)** — the real engine compiled to WebAssembly, running the
-Transparency Triad in your browser with the book's GDPR and drug-interaction case studies. Every
-query returns a proof tree; nothing leaves your tab.
+Transparency Triad in your browser with the GDPR and drug-interaction case studies from my book,
+[*Ultimate Neuro-Symbolic Reasoning for AI Engineers*](/books/ultimate-neuro-symbolic-reasoning/)
+(Orange AVA). Every query returns a proof tree; nothing leaves your tab.
