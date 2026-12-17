@@ -3,7 +3,7 @@
 # (dhilipsiva.com is NOT ours anymore — lost to a squatter after ~20 years; never link to it.)
 base_url = "https://dhilipsiva.dev"
 title = "dhilipsiva"
-description = "Software architect and open-source builder — Rust, Python, distributed systems, WebAssembly, symbolic reasoning."
+description = "Dhilipsiva’s open-source software, books, essays and music. Explore a reasoning engine, read about rights and follow Nell’s story from a book to a song."
 default_language = "en"
 
 compile_sass = false
@@ -11,9 +11,8 @@ build_search_index = false
 generate_feeds = true
 feed_filenames = ["rss.xml"]
 
-# Drop /musings/page/1/ and /page/2/ (pagination duplicates of /musings/) from the
-# sitemap. They already canonicalize to /musings/; this just stops listing them.
-exclude_paginated_pages_in_sitemap = "all"
+# Page 1 aliases the section. Later pages have distinct URLs.
+exclude_paginated_pages_in_sitemap = "none"
 
 taxonomies = [
   { name = "tags", feed = true },
@@ -28,6 +27,9 @@ smart_punctuation = false
 #   theme = "ayu-dark"   # a bundled dark theme
 
 [extra]
+youtube = "https://www.youtube.com/@dhilipsiva"
+# Set after verifying ownership and double opt-in on the hosted form.
+buttondown = ""
 author = "dhilipsiva"
 email = "dhilipsiva@pm.me"
 location = "Bangalore, India"

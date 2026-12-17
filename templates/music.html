@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block content %}
+<div class="container guide">
+  <header class="article-head"><span class="eyebrow">// recordings &amp; lyric films</span><h1>Music &amp; film</h1>
+    <p class="lead">Nell began as a single line in a book. At the supper table, she found a tune.</p>
+  </header>
+  <div class="recordings">
+    {% for song in section.pages | sort(attribute="title") %}
+    <a href="{{ song.permalink }}">
+      <img src="{{ song.path }}{{ song.extra.poster }}" width="1280" height="720" alt="">
+      <span class="eyebrow">{{ song.extra.duration }} · Listen or watch ↗</span><h2>{{ song.title }}</h2>
+      <p>{{ song.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="path-links"><a href="/music/pass-the-bowl/">Play Pass the Bowl →</a><a href="/rights-nobody-has-to-earn/read/01-the-child-with-nobody/">Read Nell’s chapter →</a><a href="/subscribe/">Follow new releases →</a></p>
+</div>
+{% endblock content %}

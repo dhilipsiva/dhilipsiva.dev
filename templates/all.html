@@ -13,6 +13,16 @@
     <h1 style="font-family:var(--font-display);font-weight:600;font-size:46px;letter-spacing:-0.035em;color:var(--text-strong);margin:12px 0 16px;line-height:1.05">Everything here</h1>
     {% if page.extra.intro %}<p class="lead" style="max-width:62ch">{{ page.extra.intro }}</p>{% endif %}
 
+    <h2 class="eyebrow" style="margin-top:32px">Explore</h2>
+    <ul class="waypoints">
+      <li><a href="/start/">Start here</a></li><li><a href="/updates/">What’s new</a></li>
+      <li><a href="/neuro-symbolic/">Neuro-Symbolic Lessons</a></li>
+      {% set lessons = get_section(path="neuro-symbolic/_index.md") %}
+      {% for p in lessons.pages %}<li><a href="{{ p.permalink }}">{{ p.title }}</a></li>{% endfor %}
+      <li><a href="/music/">Music, lyric films and games</a></li>
+      <li><a href="/rights-nobody-has-to-earn/read/">The Rights Nobody Has to Earn · reader</a></li>
+      <li><a href="/subscribe/">Follow new releases</a></li>
+    </ul>
     <h2 class="eyebrow" style="margin-top:40px">// writing</h2>
     <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px">
       {% for p in musings.pages %}<li><a href="{{ p.permalink }}">{{ p.title }}</a> <span class="comment">{{ p.date | date(format="%Y-%m-%d") }}</span></li>{% endfor %}

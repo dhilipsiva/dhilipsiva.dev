@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+<article class="container container--read guide">
+  <header class="article-head">
+    <a class="eyebrow" href="/neuro-symbolic/">← Neuro-Symbolic Lesson {{ page.extra.number }}</a>
+    <h1>{{ page.extra.subject }}</h1>
+    <p class="path-links"><a class="q-btn q-btn--primary" href="{{ page.extra.video }}">Watch Lesson {{ page.extra.number }} on YouTube ↗</a>
+      <a href="/nibli-playground/">Open playground →</a></p>
+  </header>
+  <div class="prose">{{ page.content | safe }}</div>
+</article>
+{% endblock content %}

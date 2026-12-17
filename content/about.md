@@ -8,7 +8,7 @@ philosophy_quote = "Nothing is owed. Build anyway."
 philosophy = "Optimistic nihilism, to me, isn't despair — it's a license. If the universe hands out no inherent meaning, then meaning is something you author, on purpose, into the things you build. So I build: correct, small, honest systems that don't need the world to justify them."
 interests = "Philosophy and philosophy of mind, socio-economic & political change, theoretical physics (enthusiast-grade, clearly labeled), Tamil literature — Bharathiyar and the Thirukkural, a loud aviary of conures and parakeets, PC gaming, evidence-based fitness, and tinkering with IoT & robotics with my kids."
 languages = ["English", "Tamil", "Kannada", "French"]
-resume = "#resume"
+resume = "/cv/dhilipsiva-cv.pdf"
 
 [[extra.experience]]
 dates = "2026 — now"

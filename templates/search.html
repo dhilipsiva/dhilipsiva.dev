@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+<div class="container container--read guide">
+  <div class="article-head"><span class="eyebrow">// library</span><h1>{{ page.title }}</h1></div>
+  <div hidden data-search>
+    <label for="query">Search on this device</label>
+    <input type="search" id="query" autocomplete="off" maxlength="150" placeholder="Try Lucy, Rust, rights or music">
+    <p role="status" id="search-status"></p>
+    <ul id="matches" class="waypoints"></ul>
+  </div>
+  <section hidden data-shelf><h2>Saved on this device</h2><ul class="waypoints"></ul></section>
+  <p class="path-links"><a href="/all/">Browse the site index →</a><a href="/tags/">Find a topic →</a></p>
+</div>
+{% endblock content %}

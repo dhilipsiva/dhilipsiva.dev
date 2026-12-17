@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+<div class="container container--read guide">
+  <div class="article-head"><span class="eyebrow">// release notes</span><h1>What’s new</h1>
+    <p class="path-links"><a href="/updates/rss.xml">RSS feed ↗</a><a href="/subscribe/">Follow along →</a></p>
+  </div>
+  {% set updates = load_data(path="data/updates.toml") %}
+  {% for item in updates.items %}{{ m::update(item=item) }}{% endfor %}
+</div>
+{% endblock content %}

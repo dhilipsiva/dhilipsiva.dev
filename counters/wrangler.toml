@@ -1,0 +1,14 @@
+name = "dhilipsiva-site-counts"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "dhilipsiva.dev/_counts", zone_name = "dhilipsiva.dev" }]
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dhilipsiva-site-counts"
+database_id = "56cc80e5-b2f2-445e-9e39-da3fec640339"

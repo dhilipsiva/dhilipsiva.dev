@@ -65,47 +65,6 @@
           <a class="q-btn q-btn--secondary q-btn--sm" href="/musings/">← All musings</a>
         </div>
       </div>
-
-      {# Compute siblings from the date-sorted section (robust under pagination). #}
-      {% set sec = get_section(path="musings/_index.md") %}
-      {% set pgs = sec.pages %}
-      {% set total = pgs | length %}
-      {% set_global cur = -1 %}
-      {% for p in pgs %}{% if p.path == page.path %}{% set_global cur = loop.index0 %}{% endif %}{% endfor %}
-      {% if cur != -1 %}
-        {% set newer_i = cur - 1 %}
-        {% set older_i = cur + 1 %}
-        {% if newer_i >= 0 or older_i < total %}
-        <nav class="prev-next" aria-label="Post navigation">
-          {% if newer_i >= 0 %}{% set np = pgs | nth(n=newer_i) %}
-          <a class="pn-card pn-card--prev" href="{{ np.permalink }}"><span class="pn-card__dir">← Newer</span><span class="pn-card__title">{{ np.title }}</span></a>
-          {% else %}<span></span>{% endif %}
-          {% if older_i < total %}{% set op = pgs | nth(n=older_i) %}
-          <a class="pn-card pn-card--next" href="{{ op.permalink }}"><span class="pn-card__dir">Older →</span><span class="pn-card__title">{{ op.title }}</span></a>
-          {% else %}<span></span>{% endif %}
-        </nav>
-        {% endif %}
-      {% endif %}
-
-      {# Related: up to 3 other musings sharing >=1 tag, newest first (pgs set above). #}
-      {% set ctags = page.taxonomies.tags | default(value=[]) %}
-      {% set_global related = [] %}
-      {% for p in pgs %}
-        {% if p.path != page.path and related | length < 3 %}
-          {% set ptags = p.taxonomies.tags | default(value=[]) %}
-          {% set_global hit = false %}
-          {% for t in ctags %}{% if t in ptags %}{% set_global hit = true %}{% endif %}{% endfor %}
-          {% if hit %}{% set_global related = related | concat(with=p) %}{% endif %}
-        {% endif %}
-      {% endfor %}
-      {% if related | length > 0 %}
-      <nav class="related" aria-label="Related musings" style="margin-top:28px">
-        <span class="eyebrow">// related</span>
-        <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px">
-          {% for p in related %}<li><a href="{{ p.permalink }}">{{ p.title }}</a></li>{% endfor %}
-        </ul>
-      </nav>
-      {% endif %}
     </footer>
   </article>
 </div>

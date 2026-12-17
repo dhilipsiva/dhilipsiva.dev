@@ -1,0 +1,105 @@
+# Newest first. These entries power the homepage, Updates, RSS and monthly draft.
+[[items]]
+date = "2026-12-17"
+kind = "Course"
+title = "Six Neuro-Symbolic Lessons, now in writing"
+url = "/neuro-symbolic/"
+summary = "Follow a parcel from a packing table to a delivery van. Each video now has a worked example to read alongside it."
+
+[[items]]
+date = "2026-12-17"
+kind = "Project"
+title = "Casnu · What a vote hides"
+url = "/things-i-built/casnu/"
+summary = "A neighbourhood split down the middle and one that feels indifferent can get the same score. See how a distributed forum makes the difference visible."
+
+[[items]]
+date = "2026-12-11"
+kind = "Book"
+title = "Ultimate Neuro-Symbolic Reasoning for AI Engineers"
+url = "/books/ultimate-neuro-symbolic-reasoning/"
+summary = "A look inside my forthcoming book on building a reasoning engine in Rust and following a proof back to the evidence."
+
+[[items]]
+date = "2026-12-05"
+kind = "Music"
+title = "I Will Stay Standing · The Floor"
+url = "/music/i-will-stay-standing-floor/"
+summary = "Follow Nell beyond the supper table in a longer recording and a new lyric film."
+
+[[items]]
+date = "2026-12-05"
+kind = "Music"
+title = "I Will Stay Standing"
+url = "/music/i-will-stay-standing/"
+summary = "A child from my book gets a song, a film and a place at a table you can play."
+
+[[items]]
+date = "2026-11-21"
+kind = "Course"
+title = "Neuro-Symbolic Lesson 5 · The place you leave empty"
+url = "/neuro-symbolic/lesson-5/"
+summary = "Why leaving out a destination and asking for any destination lead to different claims."
+
+[[items]]
+date = "2026-11-20"
+kind = "Course"
+title = "Neuro-Symbolic Lesson 4 · Writing rules and evaluating claims"
+url = "/neuro-symbolic/lesson-4/"
+summary = "Write a rule for every parcel and follow a single claim back to its supporting records."
+
+[[items]]
+date = "2026-11-20"
+kind = "Course"
+title = "Neuro-Symbolic Lesson 3 · Your first statements"
+url = "/neuro-symbolic/lesson-3/"
+summary = "Turn two notes from a packing table into precise statements in Nibli KR."
+
+[[items]]
+date = "2026-11-19"
+kind = "Course"
+title = "Neuro-Symbolic Lesson 2 · Introducing Nibli KR"
+url = "/neuro-symbolic/lesson-2/"
+summary = "How a language for writing a record differs from the engine that evaluates a claim."
+
+[[items]]
+date = "2026-11-18"
+kind = "Course"
+title = "Neuro-Symbolic Lesson 1 · A confident claim still needs evidence"
+url = "/neuro-symbolic/lesson-1/"
+summary = "The first lesson starts with a packing table and a mistake that sounds perfectly plausible."
+
+[[items]]
+date = "2026-11-11"
+kind = "Essay"
+title = "Black holes, true vacuum and cosmic fabric"
+url = "/musings/black-holes-true-vacuum/"
+summary = "Lucy works through the numbers behind a speculative idea about black holes."
+
+[[items]]
+date = "2026-10-25"
+kind = "Project"
+title = "A room for Lucy"
+url = "/lucy/"
+summary = "Meet the memory system I built and visit her room in your browser."
+
+[[items]]
+date = "2026-09-23"
+kind = "Book"
+title = "The Rights Nobody Has to Earn"
+url = "/books/utopia-reimagined/"
+summary = "Read the book or follow a life through a working model of its rules."
+
+[[items]]
+date = "2026-07-18"
+kind = "Essay"
+title = "I compiled fifty years of hardware history into your browser"
+url = "/musings/fifty-years-of-hardware/"
+summary = "The dataset lives in the binary. Explore the history of computing in an interactive chart."
+
+[[items]]
+date = "2026-06-11"
+kind = "Essay"
+title = "I fine-tuned myself into my website"
+url = "/musings/the-twin-in-your-tab/"
+summary = "How a small neural network trained on my writing ended up running in your browser."

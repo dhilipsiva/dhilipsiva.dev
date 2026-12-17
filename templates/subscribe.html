@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+<div class="container container--read guide">
+  <header class="article-head"><span class="eyebrow">// subscriptions</span><h1>{{ page.title }}</h1></header>
+  <div class="prose">
+    <h2>In your feed reader</h2>
+    <p><a href="/updates/rss.xml">All updates</a> covers software releases, books, essays, songs and videos. For essays alone, use <a href="/musings/rss.xml">Musings RSS</a>.</p>
+    <h2>On YouTube</h2>
+    <p><a href="{{ config.extra.youtube }}">Subscribe to dhilipsiva on YouTube</a> or <a href="/neuro-symbolic/">follow the course here</a>. Each lesson includes a worked example you can read without playing the video.</p>
+    {% if config.extra.buttondown %}
+    <h2>By email</h2>
+    <p><a data-action="email" href="{{ config.extra.buttondown }}" rel="noreferrer">Join my monthly digest on Buttondown</a>. Confirm the email to finish signing up. Each issue has an unsubscribe link.</p>
+    {% endif %}
+    <h2>On the site</h2>
+    <p>Bookmark <a href="/updates/">What’s new</a>. Pages you choose to save appear in <a href="/search/">your reading list</a> on this browser.</p>
+    <h2 id="privacy">Privacy preferences</h2>
+    <p>Cloudflare serves the site and provides traffic reports. The optional counters below help me see whether readers come back. Counting is off by default. Turning it on lets this browser remember visit days and up to two reading paths locally. It can then count reading, return visits within a week, and clicks to other work, demos and subscriptions.</p>
+    <p>The counters receive event names and, on your first return, the number of days since your first active visit. No visitor ID, page address, search text or demo input goes into the counter database. The demos and private apps are excluded. Switching off clears the counter state on this device. Only daily totals remain in the database.</p>
+    <label class="preference" hidden><input type="checkbox" id="allow-counts"> Allow anonymous counts on this browser</label>
+    <p id="count-state" role="status">Counting requires JavaScript and local storage.</p>
+  </div>
+</div>
+{% endblock content %}

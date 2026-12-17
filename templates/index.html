@@ -1,159 +1,73 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
-
+{% block title %}dhilipsiva — Software, books &amp; music{% endblock title %}
 {% block content %}
-{% set built = get_section(path="things-i-built/_index.md") %}
-{% set musings = get_section(path="musings/_index.md") %}
-{% set books = get_section(path="books/_index.md") %}
-
-<!-- ============================== HERO =============================== -->
-<header class="hero">
-  <div class="hero__grid"></div>
-  <div class="container hero__inner">
-    <div>
-      <span class="hero__eyebrow"><span class="q-badge q-badge--alive"><span class="q-badge__dot"></span>{{ section.extra.available }}</span> {{ config.extra.location }}</span>
-      <h1>{{ section.extra.hero_h1 | safe }}</h1>
-      <p class="hero__tagline">{{ section.extra.hero_tagline }}</p>
-      <p class="hero__intro">{{ section.extra.hero_intro }}</p>
+{% set updates = load_data(path="data/updates.toml") %}
+<div class="container front">
+  <header class="front-intro">
+    <div class="byline">
+      <img src="/assets/avatar.jpg" width="48" height="48" alt="">
+      <div><a href="/about/">dhilipsiva</a><span>Software architect · Bangalore</span></div>
     </div>
-
-    <!-- hero menu: every door on this site, one panel -->
-    <nav class="hero__menu" aria-label="Quick links">
-      <a class="hero__menu-item" href="/things-i-built/">
-        <span class="hero__menu-glyph">❯</span>
-        <span class="hero__menu-text">
-          <span class="hero__menu-label">Things I built</span>
-          <span class="hero__menu-desc">projects, products, open source</span>
-        </span>
-        <span class="hero__menu-arrow">→</span>
-      </a>
-      <a class="hero__menu-item" href="/musings/">
-        <span class="hero__menu-glyph">¶</span>
-        <span class="hero__menu-text">
-          <span class="hero__menu-label">Read the Musings</span>
-          <span class="hero__menu-desc">essays — code, logic, life</span>
-        </span>
-        <span class="hero__menu-arrow">→</span>
-      </a>
-      <a class="hero__menu-item" href="/contact/">
-        <span class="hero__menu-glyph">@</span>
-        <span class="hero__menu-text">
-          <span class="hero__menu-label">Get in touch</span>
-          <span class="hero__menu-desc">dhilipsiva@pm.me</span>
-        </span>
-        <span class="hero__menu-arrow">→</span>
-      </a>
-      <div class="hero__menu-note"><span class="q-badge__dot"></span>live demos — this page ships its own AI. Nothing leaves your tab.</div>
-      <a class="hero__menu-item" href="/chat/">
-        <span class="hero__menu-glyph">⊳</span>
-        <span class="hero__menu-text">
-          <span class="hero__menu-label">Chat with my twin</span>
-          <span class="hero__menu-desc">a neural network fine-tuned to impersonate me, running in your browser</span>
-        </span>
-        <span class="hero__menu-arrow">→</span>
-      </a>
-      <a class="hero__menu-item" href="/nibli/">
-        <span class="hero__menu-glyph">⊢</span>
-        <span class="hero__menu-text">
-          <span class="hero__menu-label">Run nibli live</span>
-          <span class="hero__menu-desc">a reasoning engine that proves every answer — or refuses to answer</span>
-        </span>
-        <span class="hero__menu-arrow">→</span>
-      </a>
-    </nav>
+    <h1>I build software, write books<br> and make <em>music.</em></h1>
+    <div class="front-links"><a href="/start/">Start here <span>↘</span></a><a href="/contact/">Get in touch ↗</a></div>
+  </header>
+  <nav class="paths" aria-label="Explore my work">
+    <a href="/things-i-built/" class="path">
+      <span class="path-label">01 / Engineering <span>↗</span></span>
+      <svg viewBox="0 0 300 130" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          {% for i in range(start=0,end=9) %}<path transform="translate({{ i*6 }} {{ i*-3 }})" d="M36 56h36l26 26h55l31-31h35" opacity=".48"/>{% endfor %}
+          <path d="M30 85h42l24 24h88l33-33h49M63 27h48l24 24h32l22-22h42" stroke-dasharray="3 5"/>
+        </g>
+        <g fill="currentColor"><circle cx="36" cy="56" r="5"/><circle cx="267" cy="27" r="5"/><circle cx="184" cy="109" r="4"/><circle cx="111" cy="27" r="4"/><circle cx="72" cy="85" r="4"/></g>
+        <rect x="131" y="46" width="39" height="39" rx="6" fill="var(--bg-base)" stroke="currentColor" stroke-width="2"/>
+        <path d="m140 59 6 6-6 6m21-12-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <strong>Things I built</strong><span>Open-source tools, reasoning engines and experiments you can run in a tab.</span>
+    </a>
+    <a href="/books/" class="path">
+      <span class="path-label">02 / Books &amp; ideas <span>↗</span></span>
+      <svg viewBox="0 0 300 130" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          {% for i in range(start=0,end=9) %}<path transform="translate(0 {{ i*6 }})" d="M43 36Q96 16 150 61Q204 16 257 36" opacity=".83"/>{% endfor %}
+          <path d="M150 62v47M61 27q47-11 89 34 42-45 89-34M76 18q44-1 74 43 30-44 74-43"/>
+        </g>
+        <path fill="currentColor" d="M150 4q1 19 16 20-15 1-16 20-1-19-16-20 15-1 16-20"/>
+      </svg>
+      <strong>On my bookshelf</strong><span>What we owe one another, how we reason and the books that shaped my thinking.</span>
+    </a>
+    <a href="/music/" class="path">
+      <span class="path-label">03 / Creative work <span>↗</span></span>
+      <svg viewBox="0 0 300 130" aria-hidden="true">
+        <g fill="none" stroke="currentColor">
+          {% for i in range(start=0,end=8) %}<circle cx="150" cy="64" r="{{ 26+i*4 }}" opacity=".56"/>{% endfor %}
+          <path stroke-width="2.4" stroke-linecap="round" d="M16 64h12l4-8 5 18 6-37 7 56 7-72 7 83 7-68 7 49 5-31 5 13 7-4h27m56 0h24l6-21 7 41 6-30 6 18 6-38 8 62 7-45 6 24 6-14 4 4h19"/>
+        </g>
+        <circle fill="currentColor" cx="150" cy="64" r="19"/><circle fill="var(--bg-base)" cx="150" cy="64" r="4"/>
+      </svg>
+      <strong>Music &amp; film</strong><span>Meet Nell through two recordings, animated lyrics and a game around a supper table.</span>
+    </a>
+  </nav>
+  <section data-shelf hidden><h2>Pick up where you left off</h2><ul class="waypoints"></ul></section>
+  <div class="front-columns">
+    <section>
+      <div class="front-label"><h2>What’s new</h2><a href="/updates/">All updates →</a></div>
+      {% for item in updates.items | slice(end=3) %}{{ m::update(item=item) }}{% endfor %}
+    </section>
+    <section>
+      <div class="front-label"><h2>In the browser</h2><a href="/all/">Explore all →</a></div>
+      <a class="entry" href="/nibli/"><span class="stamp">Interactive demo</span><h2>Inspect a proof →</h2><p>Change a premise in Nibli and watch the proof change. The engine runs locally.</p></a>
+      <a class="entry" href="/lucy/"><span class="stamp">AI memory</span><h2>Meet Lucy →</h2><p>Visit the room I built for an assistant who remembers her conversations.</p></a>
+      <div class="path-links"><a href="/things-i-built/lucy/">Inside Lucy</a> <a href="/chat/">Ask my twin</a> <a href="/neuro-symbolic/">Watch the course</a></div>
+      <div class="path-links"><a href="/rights-nobody-has-to-earn/">Explore Nell’s rights</a> <a href="/music/pass-the-bowl/">Play Pass the Bowl</a></div>
+    </section>
   </div>
-</header>
-
-<!-- =========================== FEATURED PROJECTS ===================== -->
-<section class="section">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-head__main">
-        <span class="eyebrow">// things i built</span>
-        <h2 class="sec-head__title">A few things worth pointing at</h2>
-      </div>
-      <a class="see-all" href="/things-i-built/">See all →</a>
-    </div>
-    <div class="proj-grid proj-grid--3">
-      {% for p in built.pages | filter(attribute="extra.featured", value=true) | slice(end=3) %}
-        {{ m::proj_card(page=p) }}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- =========================== FEATURED BOOK ======================== -->
-{% set feat_books = books.pages | filter(attribute="extra.featured", value=true) %}
-{% if feat_books | length > 0 %}
-{% set book = feat_books | first %}
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-head__main">
-        <span class="eyebrow">// from the bookshelf</span>
-        <h2 class="sec-head__title">What I'm writing</h2>
-      </div>
-      <a class="see-all" href="/books/">All books →</a>
-    </div>
-    <article class="q-card q-card--grid feat-book">
-      <div class="feat-book__cover">
-        {% if book.extra.cover %}<img src="{{ book.extra.cover }}" alt="Cover: {{ book.title }}" loading="lazy" decoding="async">{% endif %}
-      </div>
-      <div>
-        <span class="q-badge q-badge--ember">{{ book.extra.status | default(value="in progress") }}</span>
-        <h3 class="feat-book__title">{{ book.title }}</h3>
-        <p class="feat-book__blurb">{{ book.extra.blurb | default(value=book.description) }}</p>
-        <div class="row">
-          <a class="q-btn q-btn--primary" href="{{ book.extra.link | default(value=book.permalink) }}">{{ book.extra.action_label | default(value="About the book") }}</a>
-          <a class="q-btn q-btn--ghost" href="/books/">All books →</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-{% endif %}
-
-<!-- =========================== LATEST MUSINGS ======================= -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-head__main">
-        <span class="eyebrow">// musings</span>
-        <h2 class="sec-head__title">Latest from the notebook</h2>
-        <p class="sec-head__intro">Long-running thoughts on building, logic, freedom, and the occasional detour into Tamil and philosophy of mind.</p>
-      </div>
-      <a class="see-all" href="/musings/">See all · RSS →</a>
-    </div>
-    <div class="post-list">
-      {% for p in musings.pages | slice(end=3) %}
-        {{ m::teaser(page=p) }}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- =========================== NOW TEASER =========================== -->
-<section class="section--tight">
-  <div class="container">
-    <article class="q-card now-strip">
-      <span class="eyebrow">// now</span>
-      <div class="now-strip__items">
-        {% for it in section.extra.now_strip %}
-        <span class="now-strip__item"><span class="k">{{ it.k }}</span> &nbsp;<b>{{ it.v }}</b></span>
-        {% endfor %}
-      </div>
-      <a class="see-all" href="/now/">What I'm doing now →</a>
-    </article>
-  </div>
-</section>
-
-<!-- =========================== SOCIAL ROW =========================== -->
-<section class="section--tight">
-  <div class="container">
-    <div class="row" style="justify-content:space-between">
-      <p class="lead" style="margin:0;max-width:42ch">Find me where the source lives.</p>
-      {{ m::social_row(config=config) }}
-    </div>
-  </div>
-</section>
+  <section>
+    <div class="front-label"><h2>From the notebook</h2><a href="/musings/">All musings →</a></div>
+    {% set posts = get_section(path="musings/_index.md") %}
+    {% for post in posts.pages | slice(end=3) %}{{ m::teaser(page=post) }}{% endfor %}
+  </section>
+  {% include "partials/follow.html" %}
+</div>
 {% endblock content %}

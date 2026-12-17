@@ -29,7 +29,7 @@ APPS = [
     {
         "dir": "nibli-playground",
         "title": "nibli playground — dhilipsiva",
-        "active": "/nibli/",
+        "active": "/things-i-built/",
         # App fills a fixed-height shell; make room for the 64px + 1px header.
         # !important because the app injects its own styles from wasm, last.
         "extra_css": "<style>#main>.app-shell,#main>.app{height:calc(100vh - 65px)!important}</style>",

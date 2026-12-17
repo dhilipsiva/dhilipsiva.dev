@@ -16,6 +16,13 @@
     apply(next);
     btn.setAttribute('aria-pressed', String(next === 'light'));
   });
+  document.addEventListener('keydown', function (event) {
+    var menu = document.getElementById('nav-switch');
+    if (event.key === 'Escape' && menu && menu.checked) {
+      menu.checked = false;
+      menu.focus();
+    }
+  });
   // Close the mobile nav after following an in-page link / navigating.
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('.nav__link')) {

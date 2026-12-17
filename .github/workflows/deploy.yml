@@ -165,6 +165,14 @@ jobs:
       - name: Check math essays against their sources and numbers
         run: python3 -m unittest discover -s tests -p 'test_musing_math.py'
 
+      - name: Generate search, feeds and share images, then check discovery and privacy
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          export CHROME_PATH="$(command -v google-chrome)"
+          python3 scripts/discovery.py
+          node --test tests/counts.test.mjs
+          node tests/discovery.cjs
+
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: public

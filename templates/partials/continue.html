@@ -1,0 +1,23 @@
+{% set trails = load_data(path="data/reading.json") %}
+<aside class="container container--read reading-end" aria-label="Reading options">
+  <div class="path-links" hidden data-reader>
+    <button class="q-btn q-btn--secondary" type="button" data-save aria-pressed="false">Save page</button>
+    <button class="q-btn q-btn--ghost" type="button" data-share>Copy link</button>
+    <a href="/search/">Saved pages →</a>
+    <span role="status" data-notice></span>
+  </div>
+  <nav class="further" aria-label="Continue exploring">
+    <span class="eyebrow">// up next</span>
+    {% if page.path in trails %}
+      {% for choice in trails[page.path] %}
+      <a href="{{ choice[0] }}">{{ choice[1] }} →</a>
+      {% endfor %}
+    {% elif page.path is starting_with("/things-i-built/") %}
+      <a href="/musings/architecture-at-appknox/">Inside the architecture at Appknox →</a>
+      <a href="/start/">Explore more of my work →</a>
+    {% else %}
+      <a href="/start/">Explore more of my work →</a>
+    {% endif %}
+  </nav>
+  {% include "partials/follow.html" %}
+</aside>

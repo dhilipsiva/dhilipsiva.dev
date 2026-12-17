@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
 
-{% block title %}Musings — {{ config.title }}{% endblock title %}
-{% block description %}{{ section.description }}{% endblock description %}
+{% block title %}Musings{% if paginator.current_index > 1 %} · Page {{ paginator.current_index }}{% endif %} — {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% if paginator.current_index > 1 %} Archive page {{ paginator.current_index }}.{% endif %}{% endblock description %}
 
 {% block head_extra %}
-{% set ms = get_section(path="musings/_index.md") %}
+
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ItemList","name":{{ section.title | json_encode | safe }},"url":{{ section.permalink | json_encode | safe }},"itemListElement":[{% for p in ms.pages %}{"@type":"ListItem","position":{{ loop.index }},"url":{{ p.permalink | json_encode | safe }},"name":{{ p.title | json_encode | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}
+{"@context":"https://schema.org","@type":"ItemList","name":{{ section.title | json_encode | safe }},"url":{{ current_url | json_encode | safe }},"itemListElement":[{% for p in paginator.pages %}{"@type":"ListItem","position":{{ loop.index }},"url":{{ p.permalink | json_encode | safe }},"name":{{ p.title | json_encode | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}
 </script>
 {% endblock head_extra %}
 
@@ -40,7 +40,7 @@
       <span class="row mono" style="gap:12px">
       {% for i in range(start=1, end=paginator.number_pagers + 1) %}
         {% if i == paginator.current_index %}<span style="color:var(--accent)">{{ i }}</span>
-        {% else %}<a href="{% if i == 1 %}{{ paginator.base_url }}{% else %}{{ paginator.base_url }}page/{{ i }}/{% endif %}" style="color:var(--text-muted)">{{ i }}</a>{% endif %}
+        {% else %}<a href="{% if i == 1 %}{{ section.permalink }}{% else %}{{ paginator.base_url }}{{ i }}/{% endif %}" style="color:var(--text-muted)">{{ i }}</a>{% endif %}
       {% endfor %}
       </span>
       {% if paginator.next %}<a class="q-btn q-btn--ghost q-btn--sm" href="{{ paginator.next }}">Next →</a>{% endif %}

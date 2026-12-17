@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+<article class="container container--read guide">
+  <header class="article-head"><span class="eyebrow">// dhilipsiva.dev</span><h1>{{ page.title }}</h1></header>
+  <div class="prose">{{ page.content | safe }}</div>
+</article>
+{% endblock content %}

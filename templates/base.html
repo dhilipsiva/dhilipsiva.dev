@@ -8,7 +8,15 @@
 <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
 
 {#- canonical + social cards, computed from whatever this template renders -#}
-{%- if page %}
+{%- if paginator and paginator.current_index > 1 %}
+  {%- set meta_title = section.title ~ " · Page " ~ paginator.current_index ~ " — dhilipsiva" %}
+  {%- set meta_url = current_url %}
+  {%- set meta_desc = section.description ~ " Archive page " ~ paginator.current_index ~ "." %}
+{%- elif current_path and current_path == "/tags/" %}
+  {%- set meta_title = "Tags — Musings — dhilipsiva" %}
+  {%- set meta_url = current_url %}
+  {%- set meta_desc = "Browse musings by topic." %}
+{%- elif page %}
   {%- set meta_title = page.title ~ " — dhilipsiva" %}
   {%- set meta_desc = page.description | default(value=config.description) %}
   {%- set meta_url = page.permalink %}
@@ -18,16 +26,19 @@
   {%- set meta_url = section.permalink %}
 {%- elif term %}
   {%- set meta_title = "#" ~ term.name ~ " — dhilipsiva" %}
-  {%- set meta_desc = config.description %}
+  {%- set meta_desc = "Essays on " ~ term.name ~ " from dhilipsiva’s notebook." %}
   {%- set meta_url = term.permalink %}
 {%- else %}
-  {%- set meta_title = config.title ~ " — software architect, builder, optimistic nihilist" %}
+  {%- set meta_title = config.title ~ " — Software, books & music" %}
   {%- set meta_desc = config.description %}
   {%- set meta_url = config.base_url ~ "/" %}
 {%- endif %}
 {%- set og_image = config.base_url ~ "/assets/og-card.png" %}
+{% if current_path and (current_path is starting_with("/musings/") or current_path is starting_with("/music/") or current_path is starting_with("/books/") or current_path is starting_with("/things-i-built/") or current_path is starting_with("/neuro-symbolic/") or current_path in ["/", "/lucy/", "/start/", "/updates/", "/subscribe/"]) %}
+  {% set og_image = config.base_url ~ current_path ~ "share.png" %}
+{% endif %}
 {%- if page and page.extra.og_image %}{% set og_image = config.base_url ~ page.extra.og_image %}{% endif %}
-<link rel="canonical" href="{{ meta_url | safe }}">
+{% if current_path and current_path != "/404.html" %}<link rel="canonical" href="{{ meta_url | safe }}">{% else %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:type" content="{% if page and page.relative_path is starting_with('musings') %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="dhilipsiva">
 <meta property="og:title" content="{{ meta_title }}">
@@ -36,7 +47,7 @@
 <meta property="og:image" content="{{ og_image | safe }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="dhilipsiva — software architect, builder, optimistic nihilist">
+<meta property="og:image:alt" content="{{ meta_title }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dhilipsiva">
 <meta name="twitter:creator" content="@dhilipsiva">
@@ -46,7 +57,9 @@
 {%- if current_path and current_path == "/" -%}
 {"@context":"https://schema.org","@type":"WebSite","@id":"{{ config.base_url | safe }}/#website","name":"{{ config.title }}","url":"{{ config.base_url | safe }}/","description":"{{ config.description }}","author":{"@id":"{{ config.base_url | safe }}/#person"}}
 {%- elif page and page.relative_path is starting_with('musings') -%}
-{"@context":"https://schema.org","@type":"Article","headline":"{{ page.title }}","datePublished":"{{ page.date }}","dateModified":"{{ page.updated | default(value=page.date) }}","mainEntityOfPage":"{{ page.permalink | safe }}","author":{"@id":"{{ config.base_url | safe }}/#person"},"publisher":{"@id":"{{ config.base_url | safe }}/#person"}{% if page.taxonomies.tags %},"keywords":"{{ page.taxonomies.tags | join(sep=', ') }}"{% endif %}}
+{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | json_encode | safe }},"datePublished":"{{ page.date }}","dateModified":"{{ page.updated | default(value=page.date) }}","mainEntityOfPage":"{{ page.permalink | safe }}","author":{"@id":"{{ config.base_url | safe }}/#person"},"publisher":{"@id":"{{ config.base_url | safe }}/#person"}{% if page.taxonomies.tags %},"keywords":"{{ page.taxonomies.tags | join(sep=', ') }}"{% endif %}}
+{%- elif page and page.path is starting_with("/neuro-symbolic/") -%}
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ page.title | json_encode | safe }},"description":{{ page.description | json_encode | safe }},"url":"{{ page.permalink | safe }}","position":{{ page.extra.number }},"isPartOf":{"@type":"Course","name":"Neuro-Symbolic Lessons","url":"{{ config.base_url | safe }}/neuro-symbolic/"},"relatedLink":{{ page.extra.video | json_encode | safe }}}
 {%- elif current_path and current_path == "/about/" -%}
 {"@context":"https://schema.org","@type":"ProfilePage","@id":"{{ config.base_url | safe }}/about/#profilepage","url":"{{ config.base_url | safe }}/about/","mainEntity":{"@type":"Person","@id":"{{ config.base_url | safe }}/#person","name":"{{ config.extra.author | safe }}","url":"{{ config.base_url | safe }}/","email":"mailto:{{ config.extra.email | safe }}","jobTitle":"Software Architect","address":{"@type":"PostalAddress","addressLocality":"{{ config.extra.location | safe }}"}{% if config.extra.avatar %},"image":"{{ config.base_url | safe }}{{ config.extra.avatar | safe }}"{% endif %},"knowsAbout":["Rust","WebAssembly","Large Language Models","Distributed Systems","Symbolic Reasoning","Logic","Tamil","Philosophy of Mind"],"knowsLanguage":["en","ta","kn","fr"],"sameAs":["{{ config.extra.github | safe }}","{{ config.extra.linkedin | safe }}","{{ config.extra.stackoverflow | safe }}","{{ config.extra.medium | safe }}","{{ config.extra.devto | safe }}","{{ config.extra.twitter | safe }}"]}}
 {%- else -%}
@@ -55,17 +68,24 @@
 </script>
 
 <link rel="icon" href="/assets/mark.svg">
+<link rel="alternate" type="application/rss+xml" title="All updates" href="/updates/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="Musings" href="/musings/rss.xml">
 {#- preload the two dominant above-the-fold faces (Mono = default voice, Space Grotesk = display h1).
     crossorigin is required for font preloads to match the CORS font fetch; paths match @font-face. -#}
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="{{ get_url(path="assets/quine.css", cachebust=true) | safe }}">
+<link rel="stylesheet" href="{{ get_url(path="assets/discovery.css", cachebust=true) | safe }}">
 {% block head_extra %}{% endblock head_extra %}
 <!-- apply saved theme before paint, no FOUC -->
 <script>try{if(localStorage.getItem('dsiva-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 </head>
 <body>
+{% set reading = false %}
+{% if page and (page.path is starting_with("/musings/") or page.path is starting_with("/books/") or page.path is starting_with("/things-i-built/") or page.path is starting_with("/neuro-symbolic/") or page.path is starting_with("/music/") or page.path == "/lucy/") %}
+{% set reading = true %}
+{% endif %}
+{% if reading %}<progress class="read-progress" max="100" value="0" aria-label="Reading progress" hidden></progress>{% endif %}
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ============================== HEADER ============================== -->
@@ -73,6 +93,7 @@
 
 <main id="main">
 {% block content %}{% endblock content %}
+{% if reading %}{% include "partials/continue.html" %}{% endif %}
 </main>
 
 <!-- ============================== FOOTER ============================= -->
@@ -80,5 +101,9 @@
 
 <script defer src="{{ get_url(path="assets/site.js", cachebust=true) | safe }}"></script>
 
+{% if current_path and current_path != "/nibli/" and current_path != "/chat/" and current_path != "/404.html" %}
+<script defer src="{{ get_url(path="assets/reading.js", cachebust=true) | safe }}"></script>
+<script defer src="{{ get_url(path="assets/counts.js", cachebust=true) | safe }}"></script>
+{% endif %}
 </body>
 </html>

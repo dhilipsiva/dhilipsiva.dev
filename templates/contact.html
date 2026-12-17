@@ -12,7 +12,7 @@
     <p class="lead" style="max-width:58ch">{{ page.extra.availability }}</p>
 
     <div class="row" style="gap:14px;margin:30px 0 8px">
-      <a href="mailto:{{ config.extra.email }}" style="font-family:var(--font-mono);font-size:26px;color:var(--accent);text-decoration:none">{{ config.extra.email }}</a>
+      <!--email_off--><a href="mailto:{{ config.extra.email }}" style="font-family:var(--font-mono);font-size:clamp(17px,4.5vw,26px);color:var(--accent);text-decoration:none">{{ config.extra.email }}</a><!--/email_off-->
       <button class="q-btn q-btn--ghost q-btn--sm" type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('{{ config.extra.email }}');this.textContent='copied ✓'}">copy</button>
     </div>
 
@@ -20,6 +20,7 @@
 
     <p class="mono" style="font-size:13px;color:var(--text-faint);margin-top:18px">⌖ {{ config.extra.location }}</p>
 
+    {% if page.extra.form_action and page.extra.form_action != "#" %}
     <form class="stack-3" style="margin-top:40px;max-width:520px" action="{{ page.extra.form_action | default(value='#') }}" method="POST">
       <div class="q-field">
         <label class="q-field__label" for="name">Name</label>
@@ -37,7 +38,7 @@
       <div><button class="q-btn q-btn--primary q-btn--lg" type="submit">Send →</button></div>
     </form>
 
-    <p class="comment" style="margin-top:16px">build note: wire <code class="mono">form_action</code> in <code class="mono">contact.md</code> to a form service (e.g. Formspree / Web3Forms), or drop the form and rely on the mailto link above.</p>
+    {% endif %}
   </div>
 </section>
 {% endblock content %}

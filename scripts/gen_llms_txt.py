@@ -56,6 +56,15 @@ def main() -> int:
         "## About",
         f"- [About / bio & timeline]({base}/about/): first-person bio, 2012→now timeline, skills.",
         "",
+        "## Explore",
+        f"- [Start here]({base}/start/)",
+        f"- [What’s new]({base}/updates/), [RSS]({base}/updates/rss.xml)",
+        f"- [Music and lyric films]({base}/music/)",
+        f"- [Neuro-Symbolic Lessons]({base}/neuro-symbolic/)",
+    ]
+    L += [line(base, "neuro-symbolic", s, fm) for s, fm in pages("neuro-symbolic")]
+    L += [
+        "",
         "## Writing",
     ]
     musings = pages("musings")
@@ -74,7 +83,7 @@ def main() -> int:
     L += [line(base, "books", s, fm) for s, fm in pages("books")]
     L += [
         f"- [The Rights Nobody Has to Earn — companion]({base}/rights-nobody-has-to-earn/): selected records executed locally against the constitutional design.",
-        f"- [Complete Book 1 reader]({base}/rights-nobody-has-to-earn/read/): all 34 reading inputs, available without JavaScript.",
+        f"- [Complete Book 1 reader]({base}/rights-nobody-has-to-earn/read/): all chapters and supporting material, available without JavaScript.",
         f"- [Book 1 agent index]({base}/rights-nobody-has-to-earn/llms.txt): reading and public data exports.",
         f"- [Book 1 chapter and section index]({base}/rights-nobody-has-to-earn/content.json): structured reading metadata.",
     ]

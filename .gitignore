@@ -3,6 +3,9 @@
 
 # local tooling + Rust build dirs
 /.tools
+.wrangler/
+/node_modules/
+!/counters/schema.sql
 /slm-wasm/target
 /slm-wasm/pkg
 

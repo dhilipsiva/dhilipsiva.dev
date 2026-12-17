@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block content %}
+<div class="container container--read guide">
+  <header class="article-head"><span class="eyebrow">// watch &amp; read</span><h1>{{ section.title }}</h1>
+    <p class="lead">Start at a parcel shop. By the sixth lesson, you’ll be able to spot two different rules hiding in the same sentence. The examples use Nibli, an open-source reasoning engine.</p>
+    <p class="path-links"><a href="/neuro-symbolic/lesson-1/">Begin with Lesson 1 →</a><a href="{{ section.pages[0].extra.video }}">Watch on YouTube ↗</a></p>
+  </header>
+  {% for lesson in section.pages %}
+    <a class="entry" href="{{ lesson.permalink }}"><span class="eyebrow">Neuro-Symbolic Lesson {{ lesson.extra.number }}</span>
+    <h2>{{ lesson.extra.subject }} →</h2><p>{{ lesson.description }}</p></a>
+  {% endfor %}
+  <p class="path-links"><a href="/nibli/">Try Nibli →</a><a href="/books/ultimate-neuro-symbolic-reasoning/">Explore the book →</a><a href="/subscribe/">Follow the course →</a></p>
+</div>
+{% endblock content %}
