@@ -317,7 +317,7 @@ a:hover { color: var(--link-hover); }
 .proj-card__meta { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); margin-bottom: 14px; letter-spacing: 0.02em; }
 .proj-card__role { color: var(--text-muted); }
 .proj-card__tags { margin-bottom: 16px; }
-.proj-card__links { display: flex; gap: 14px; font-family: var(--font-mono); font-size: 12px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
+.proj-card__links { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--font-mono); font-size: 12px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
 .proj-card__links a { color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; }
 .proj-card__links a:hover { color: var(--accent-hover); }
 .proj-card__links svg { width: 13px; height: 13px; }
