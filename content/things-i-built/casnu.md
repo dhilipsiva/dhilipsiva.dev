@@ -12,6 +12,7 @@ category = "personal"
 marked = true
 featured = false
 tech = ["Rust", "WASM", "Nibli KR", "WebRTC", "CRDTs", "Cloudflare Workers"]
+repo = "https://github.com/dhilipsiva/casnu"
 live = "https://casnu.dhilipsiva.dev/"
 writeup = true
 writeup_label = "write-up"
