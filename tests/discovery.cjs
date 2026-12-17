@@ -47,12 +47,15 @@ async function run(browser) {
   const routes = ["/", "/start/", "/music/", "/music/i-will-stay-standing/", "/lucy/",
     "/musings/", "/musings/page/2/", "/neuro-symbolic/", "/neuro-symbolic/lesson-2/",
     "/books/", "/books/ultimate-neuro-symbolic-reasoning/", "/things-i-built/",
-    "/things-i-built/casnu/", "/all/", "/updates/", "/subscribe/", "/search/", "/contact/"];
+    "/things-i-built/casnu/", "/all/", "/updates/", "/subscribe/", "/search/", "/contact/", "/talks/", "/uses/"];
   for (const path of routes) {
     await goto(path);
     await page.evaluate(() => document.fonts.ready);
-    const width = await page.evaluate(() => document.documentElement.scrollWidth);
-    if (width > 375) failures.push(path + " overflows to " + width);
+    for (const width of [320,375]) {
+      await page.setViewportSize({width, height:860});
+      const actual = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (actual > width) failures.push(path + " overflows " + width + " to " + actual);
+    }
     if (path === "/neuro-symbolic/lesson-2/") await shot("lesson");
   }
   await goto("/musings/");

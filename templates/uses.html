@@ -19,7 +19,7 @@
       <h2 style="font-family:var(--font-mono);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin:0 0 4px">{{ cat.name }}</h2>
       <ul style="list-style:none;padding:0;margin:0">
         {% for it in cat.items %}
-        <li style="display:grid;grid-template-columns:200px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--border-subtle);align-items:baseline">
+        <li class="detail-row" style="--label-width:200px;--column-gap:20px;padding:14px 0;border-bottom:1px solid var(--border-subtle);align-items:baseline">
           <span class="mono" style="font-size:14px;color:var(--text-strong)">{% if it.link %}<a href="{{ it.link }}" style="color:var(--text-strong)">{{ it.name }}</a>{% else %}{{ it.name }}{% endif %}</span>
           <span class="muted" style="font-family:var(--font-sans);font-size:14px;line-height:1.5">{{ it.note }}</span>
         </li>

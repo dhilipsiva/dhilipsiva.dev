@@ -21,7 +21,7 @@
     {% else %}
     <ul style="list-style:none;padding:0;margin:0">
       {% for t in talks %}
-      <li style="display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--border-subtle)">
+      <li class="detail-row" style="--label-width:120px;--column-gap:24px;padding:22px 0;border-top:1px solid var(--border-subtle)">
         <span class="mono" style="font-size:12px;color:var(--text-faint);padding-top:4px">{{ t.date }}</span>
         <div>
           <h3 style="font-family:var(--font-display);font-weight:600;font-size:var(--text-lg);color:var(--text-strong);margin:0 0 4px;letter-spacing:-0.02em">{{ t.title }}</h3>
