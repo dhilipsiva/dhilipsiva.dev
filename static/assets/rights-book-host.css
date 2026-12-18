@@ -18,3 +18,24 @@ html { scroll-padding-top: 76px; }
 /* Keep website chrome in the site's mono voice, alongside the serif reader. */
 .site-header, .site-footer { font-family: var(--font-mono); }
 .site-header .brand__dot, .site-footer .brand__dot { color: var(--link); }
+
+.book-discussions {
+  max-width: 46rem;
+  margin: 2rem auto 3rem;
+  padding: 1.5rem;
+  border-top: 1px solid currentColor;
+}
+.book-discussions h2 { margin: 0; font-size: 1.5rem; }
+.book-discussions p { margin: .75rem 0 1rem; line-height: 1.5; }
+.book-discussions div { display: flex; flex-wrap: wrap; gap: .6rem; }
+.book-discussions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  font: .95rem/1.4 var(--font-mono);
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  color: var(--link);
+}
+.book-discussions a:hover, .book-discussions a:focus-visible { text-decoration: underline; }

@@ -59,6 +59,23 @@ class BookIntegration(unittest.TestCase):
             self.assertLess(page.index('/assets/quine.css?'), page.index(PREFIX + 'assets/app.css'))
         self.assertEqual(self.request(PREFIX)[1]["Content-Security-Policy"], csp(self.assembled))
 
+    def test_floor_links_are_contextual_and_outside_the_reader(self):
+        base = "https://casnu.dhilipsiva.dev/floor/"
+        linked = {}
+        for path in self.assembled.rglob("*.html"):
+            page = path.read_text()
+            if base not in page:
+                continue
+            self.assertGreater(page.index(base), page.index("</main>"))
+            self.assertLess(page.index(base), page.index("<!-- site-footer:start -->"))
+            linked[path.parent.name] = re.findall(re.escape(base) + r'([a-z-]+)/"', page)
+        overview = linked["03-what-you-are-owed"]
+        self.assertEqual(len(set(overview)), 9)
+        self.assertEqual(linked["00-opening-note"], overview)
+        self.assertEqual(linked["09-work-pay-and-contribution"], ["food"])
+        self.assertEqual(len(linked), 7)
+        self.assertTrue(all(set(topics) <= set(overview) for topics in linked.values()))
+
     def test_comparison_rejects_content_changes_inside_site_shell(self):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "book"

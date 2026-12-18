@@ -105,6 +105,49 @@ def inject(app, header, head_bits):
     print(f"injected site nav into {target.relative_to(ROOT)}")
 
 
+FLOOR = {
+    "food": "Food",
+    "shelter": "Shelter",
+    "care": "Care",
+    "learning": "Learning",
+    "bodily-safety": "Bodily safety",
+    "material-security": "Material security",
+    "expression": "Freedom of expression",
+    "belief": "Freedom of belief",
+    "company": "The company of others",
+}
+DISCUSSIONS = {
+    "00-opening-note": tuple(FLOOR),
+    "03-what-you-are-owed": tuple(FLOOR),
+    "08-what-nobody-has-to-ask-permission-for": ("learning", "expression", "belief"),
+    "09-work-pay-and-contribution": ("food",),
+    "15-arriving-and-belonging": ("care",),
+    "25-a-prisoner-is-a-person": ("bodily-safety",),
+    "27-the-one-thing-taken": ("company",),
+}
+
+
+def discussion_links(path):
+    if len(path.parts) != 3 or path.parts[0] != "read" or path.name != "index.html":
+        return ""
+    rights = DISCUSSIONS.get(path.parent.name)
+    if not rights:
+        return ""
+    links = "".join(
+        f'<a href="https://casnu.dhilipsiva.dev/floor/{slug}/">{FLOOR[slug]}</a>'
+        for slug in rights
+    )
+    prompt = ("Is this a fundamental human right?" if len(rights) == 1
+              else "Which rights should everyone have, without having to earn them?")
+    return (
+        '<aside class="book-discussions" aria-label="Discuss The Floor on Casnu">'
+        '<h2>Discuss The Floor on Casnu</h2>'
+        f'<p>{prompt} '
+        'Weigh the arguments and see how a vote changes the result.</p>'
+        f'<div>{links}</div></aside>\n'
+    )
+
+
 def book_page(page, header, footer, css, sitejs, hostcss, hostjs):
     """Keep the complete Dioxus root intact; site chrome is its sibling."""
     if original_html(page) != page:
@@ -138,7 +181,8 @@ def inject_book(header, footer, css, sitejs):
     # Synchronous, before hydration, so a site theme can be adopted safely.
     hostjs = f'<script src="{asset("rights-book-host.js")}"></script>'
     pages = [(assembled / path.relative_to(source), book_page(
-        path.read_bytes().decode("utf-8"), header, footer, css, sitejs, hostcss, hostjs,
+        path.read_bytes().decode("utf-8"), header, discussion_links(path.relative_to(source)) + footer,
+        css, sitejs, hostcss, hostjs,
     )) for path in sorted(source.rglob("*.html"))]
     for path, page in pages:
         path.write_bytes(page.encode("utf-8"))
