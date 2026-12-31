@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block head_extra %}<script defer src="{{ get_url(path="assets/watch.js", cachebust=true) | safe }}"></script>{% endblock head_extra %}
+{% block content %}
+<article class="container container--read guide">
+  <header class="article-head"><span class="eyebrow">// watch</span><h1>{{ page.title }}</h1></header>
+  {% for episode in page.extra.episodes %}
+  <section class="episode">
+    <h2>{{ episode.title }}</h2>
+    <div class="watch-row{% if episode.short %} watch-row--pair{% endif %}">
+      {{ m::video(item=episode) }}
+      {% if episode.short %}{{ m::video(item=episode.short, short=true) }}{% endif %}
+    </div>
+  </section>
+  {% endfor %}
+  <div class="prose">{{ page.content | safe }}</div>
+  <p class="path-links"><a href="{{ page.extra.playlist }}">See the playlist on YouTube ↗</a><a href="/subscribe/">Follow new episodes →</a></p>
+</article>
+{% endblock content %}

@@ -23,10 +23,5 @@
   "/books/ultimate-webassembly/": [["/musings/the-twin-in-your-tab/","Read how I put an AI model in a browser"],["/silicon-eras/","Explore hardware history"]],
   "/music/i-will-stay-standing/": [["/rights-nobody-has-to-earn/read/01-the-child-with-nobody/","Meet Nell in chapter one"],["/music/i-will-stay-standing-floor/","Listen to the extended recording"]],
   "/music/i-will-stay-standing-floor/": [["/rights-nobody-has-to-earn/read/03-what-you-are-owed/","Read What You Are Owed"],["/music/i-will-stay-standing/","Hear the original single"]],
-  "/neuro-symbolic/lesson-1/": [["/neuro-symbolic/lesson-2/","Lesson 2 · Introducing Nibli KR"],["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]],
-  "/neuro-symbolic/lesson-2/": [["/neuro-symbolic/lesson-3/","Lesson 3 · Write your first statements"],["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]],
-  "/neuro-symbolic/lesson-3/": [["/neuro-symbolic/lesson-4/","Lesson 4 · Evaluate a claim against a rule"],["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]],
-  "/neuro-symbolic/lesson-4/": [["/neuro-symbolic/lesson-5/","Lesson 5 · The place you leave empty"],["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]],
-  "/neuro-symbolic/lesson-5/": [["/neuro-symbolic/lesson-6/","Lesson 6 · Group claims with and, or and not"],["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]],
-  "/neuro-symbolic/lesson-6/": [["/books/ultimate-neuro-symbolic-reasoning/","Explore the book"],["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]]
+  "/neuro-symbolic/lesson-1/": [["/nibli/","Explore a guided proof"],["/neuro-symbolic/","All lessons"]]
 }

@@ -60,6 +60,7 @@ def main() -> int:
         f"- [Start here]({base}/start/)",
         f"- [What’s new]({base}/updates/), [RSS]({base}/updates/rss.xml)",
         f"- [Music and lyric films]({base}/music/)",
+        f"- [Rights Nobody Has to Earn, in videos]({base}/rights-videos/)",
         f"- [Neuro-Symbolic Lessons]({base}/neuro-symbolic/)",
     ]
     L += [line(base, "neuro-symbolic", s, fm) for s, fm in pages("neuro-symbolic")]

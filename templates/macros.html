@@ -109,6 +109,17 @@
 </article>
 {% endmacro post_item %}
 
+{# ---- YouTube video: a picture that assets/watch.js turns into the player ---- #}
+{% macro video(item, short=false) %}
+<figure class="watch{% if short %} watch--short{% endif %}">
+  <a class="watch__screen" data-watch href="{{ item.video }}" aria-label="Play: {{ item.title }}">
+    <img src="{{ item.poster }}" alt="" {% if short %}width="720" height="1280" loading="lazy"{% else %}width="1280" height="720"{% endif %} decoding="async">
+    <span class="watch__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play</span>
+  </a>
+  <figcaption>{% if short %}Short{% else %}{{ item.label }}{% endif %} · {{ item.length }}</figcaption>
+</figure>
+{% endmacro video %}
+
 {% macro update(item) %}
 <a class="entry" href="{{ item.url }}">
   <span class="stamp"><time datetime="{{ item.date }}">{{ item.date | date(format="%d %b %Y") }}</time> / {{ item.kind }}</span>

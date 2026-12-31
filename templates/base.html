@@ -34,7 +34,7 @@
   {%- set meta_url = config.base_url ~ "/" %}
 {%- endif %}
 {%- set og_image = config.base_url ~ "/assets/og-card.png" %}
-{% if current_path and (current_path is starting_with("/musings/") or current_path is starting_with("/music/") or current_path is starting_with("/books/") or current_path is starting_with("/things-i-built/") or current_path is starting_with("/neuro-symbolic/") or current_path in ["/", "/lucy/", "/start/", "/updates/", "/subscribe/"]) %}
+{% if current_path and (current_path is starting_with("/musings/") or current_path is starting_with("/music/") or current_path is starting_with("/books/") or current_path is starting_with("/things-i-built/") or current_path is starting_with("/neuro-symbolic/") or current_path in ["/", "/lucy/", "/start/", "/updates/", "/subscribe/", "/rights-videos/"]) %}
   {% set og_image = config.base_url ~ current_path ~ "share.png" %}
 {% endif %}
 {%- if page and page.extra.og_image %}{% set og_image = config.base_url ~ page.extra.og_image %}{% endif %}
@@ -59,7 +59,7 @@
 {%- elif page and page.relative_path is starting_with('musings') -%}
 {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | json_encode | safe }},"datePublished":"{{ page.date }}","dateModified":"{{ page.updated | default(value=page.date) }}","mainEntityOfPage":"{{ page.permalink | safe }}","author":{"@id":"{{ config.base_url | safe }}/#person"},"publisher":{"@id":"{{ config.base_url | safe }}/#person"}{% if page.taxonomies.tags %},"keywords":"{{ page.taxonomies.tags | join(sep=', ') }}"{% endif %}}
 {%- elif page and page.path is starting_with("/neuro-symbolic/") -%}
-{"@context":"https://schema.org","@type":"LearningResource","name":{{ page.title | json_encode | safe }},"description":{{ page.description | json_encode | safe }},"url":"{{ page.permalink | safe }}","position":{{ page.extra.number }},"isPartOf":{"@type":"Course","name":"Neuro-Symbolic Lessons","url":"{{ config.base_url | safe }}/neuro-symbolic/"},"relatedLink":{{ page.extra.video | json_encode | safe }}}
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ page.title | json_encode | safe }},"description":{{ page.description | json_encode | safe }},"url":"{{ page.permalink | safe }}","position":{{ page.extra.number }},"isPartOf":{"@type":"Course","name":"Neuro-Symbolic Lessons","url":"{{ config.base_url | safe }}/neuro-symbolic/"},"relatedLink":{{ page.extra.watch.video | json_encode | safe }}}
 {%- elif current_path and current_path == "/about/" -%}
 {"@context":"https://schema.org","@type":"ProfilePage","@id":"{{ config.base_url | safe }}/about/#profilepage","url":"{{ config.base_url | safe }}/about/","mainEntity":{"@type":"Person","@id":"{{ config.base_url | safe }}/#person","name":"{{ config.extra.author | safe }}","url":"{{ config.base_url | safe }}/","email":"mailto:{{ config.extra.email | safe }}","jobTitle":"Software Architect","address":{"@type":"PostalAddress","addressLocality":"{{ config.extra.location | safe }}"}{% if config.extra.avatar %},"image":"{{ config.base_url | safe }}{{ config.extra.avatar | safe }}"{% endif %},"knowsAbout":["Rust","WebAssembly","Large Language Models","Distributed Systems","Symbolic Reasoning","Logic","Tamil","Philosophy of Mind"],"knowsLanguage":["en","ta","kn","fr"],"sameAs":["{{ config.extra.github | safe }}","{{ config.extra.linkedin | safe }}","{{ config.extra.stackoverflow | safe }}","{{ config.extra.medium | safe }}","{{ config.extra.devto | safe }}","{{ config.extra.twitter | safe }}"]}}
 {%- else -%}

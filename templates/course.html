@@ -1,16 +1,18 @@
 {% extends "base.html" %}
+{% import "macros.html" as m %}
 {% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
 {% block description %}{{ section.description }}{% endblock description %}
+{% block head_extra %}<script defer src="{{ get_url(path="assets/watch.js", cachebust=true) | safe }}"></script>{% endblock head_extra %}
 {% block content %}
 <div class="container container--read guide">
   <header class="article-head"><span class="eyebrow">// watch &amp; read</span><h1>{{ section.title }}</h1>
-    <p class="lead">Start at a parcel shop. By the sixth lesson, you’ll be able to spot two different rules hiding in the same sentence. The examples use Nibli, an open-source reasoning engine.</p>
-    <p class="path-links"><a href="/neuro-symbolic/lesson-1/">Begin with Lesson 1 →</a><a href="{{ section.pages[0].extra.video }}">Watch on YouTube ↗</a></p>
+    <p class="lead">Start with a note about two tents, and a language model that fills in a name the note never gave. This course is about what language models and symbolic rules can each do, and what has to be checked in between. New lessons appear here as they’re published.</p>
   </header>
   {% for lesson in section.pages %}
+    <div class="watch-row">{{ m::video(item=lesson.extra.watch) }}</div>
     <a class="entry" href="{{ lesson.permalink }}"><span class="eyebrow">Neuro-Symbolic Lesson {{ lesson.extra.number }}</span>
     <h2>{{ lesson.extra.subject }} →</h2><p>{{ lesson.description }}</p></a>
   {% endfor %}
-  <p class="path-links"><a href="/nibli/">Try Nibli →</a><a href="/books/ultimate-neuro-symbolic-reasoning/">Explore the book →</a><a href="/subscribe/">Follow the course →</a></p>
+  <p class="path-links"><a href="{{ section.extra.playlist }}">See the playlist on YouTube ↗</a><a href="/nibli/">Try Nibli →</a><a href="/books/ultimate-neuro-symbolic-reasoning/">Explore the book →</a><a href="/subscribe/">Follow the course →</a></p>
 </div>
 {% endblock content %}

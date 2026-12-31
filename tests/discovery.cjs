@@ -5,7 +5,7 @@ const {resolve} = require("node:path");
 const assert = require("node:assert/strict");
 const root = resolve(process.argv[2] || "public");
 const origin = "https://dhilipsiva.dev";
-const events = [], failures = [];
+const events = [], failures = [], outside = [];
 
 async function preview(browser, javaScriptEnabled = true) {
   const page = await browser.newPage({javaScriptEnabled, viewport:{width:1366,height:940}});
@@ -13,7 +13,7 @@ async function preview(browser, javaScriptEnabled = true) {
   page.on("pageerror", error => failures.push(error.message));
   await page.route("**/*", route => {
     const request = route.request(), url = new URL(request.url());
-    if (url.origin !== origin) return route.abort();
+    if (url.origin !== origin) { outside.push(request.url()); return route.abort(); }
     if (url.pathname === "/_counts") {
       events.push({payload:request.postDataJSON(), referrer:request.headers().referer});
       return route.fulfill({status:204});
@@ -45,7 +45,7 @@ async function run(browser) {
   await page.waitForSelector("html[data-theme=light]");
   await page.click(".theme-toggle");
   const routes = ["/", "/start/", "/music/", "/music/i-will-stay-standing/", "/lucy/",
-    "/musings/", "/musings/page/2/", "/neuro-symbolic/", "/neuro-symbolic/lesson-2/",
+    "/musings/", "/musings/page/2/", "/neuro-symbolic/", "/neuro-symbolic/lesson-1/", "/rights-videos/",
     "/books/", "/books/ultimate-neuro-symbolic-reasoning/", "/things-i-built/",
     "/things-i-built/casnu/", "/all/", "/updates/", "/subscribe/", "/search/", "/contact/", "/talks/", "/uses/"];
   for (const path of routes) {
@@ -56,7 +56,26 @@ async function run(browser) {
       const actual = await page.evaluate(() => document.documentElement.scrollWidth);
       if (actual > width) failures.push(path + " overflows " + width + " to " + actual);
     }
-    if (path === "/neuro-symbolic/lesson-2/") await shot("lesson");
+    if (path === "/neuro-symbolic/lesson-1/") await shot("lesson");
+  }
+  // A page with videos tells YouTube nothing until somebody presses play.
+  const videos = {
+    "/neuro-symbolic/": [["jP4fAU8VgXY","PLAQKTXMK9CyY"]],
+    "/neuro-symbolic/lesson-1/": [["jP4fAU8VgXY","PLAQKTXMK9CyY"],["fu2aYMcMxVA","PLbrBLGqmFZvg"]],
+    "/rights-videos/": [["7JhmzopERYE","PLC39zhxOUor0"],["h2c7wTZof5g","PLb-PTXbpaTdI"]]
+  };
+  for (const [path, expected] of Object.entries(videos)) {
+    await goto(path);
+    assert.deepEqual(outside, [], path);
+    assert.deepEqual(await page.locator("a[data-watch]").evaluateAll(all => all.map(a => a.href)),
+      expected.map(([id, list]) => "https://www.youtube.com/watch?v=" + id + "&list=" + list));
+    for (const [i, [id, list]] of expected.entries()) {
+      await page.locator("a[data-watch]").first().click();
+      const src = "https://www.youtube-nocookie.com/embed/" + id + "?list=" + list + "&autoplay=1";
+      assert.equal(await page.locator("iframe.watch__screen").nth(i).getAttribute("src"), src);
+      assert.ok(outside.splice(0).every(url => url === src));
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, path);
   }
   await goto("/musings/");
   await page.getByRole("navigation",{name:"Pagination"}).getByText("2",{exact:true}).click();
@@ -87,9 +106,9 @@ async function run(browser) {
   await page.waitForTimeout(150);
   assert.deepEqual(events.map(e=>e.payload.event).sort(), ["active","engaged","first"]);
   await page.clock.fastForward(86400000);
-  await goto("/neuro-symbolic/lesson-2/");
+  await goto("/books/godel-escher-bach/");
   await page.clock.runFor(11000);
-  await goto("/neuro-symbolic/lesson-3/");
+  await goto("/things-i-built/nibli/");
   await page.clock.runFor(11000);
   await page.waitForTimeout(150);
   assert.deepEqual(events.map(e=>e.payload.event).sort(), ["active","active","engaged","engaged","first","return"]);
@@ -101,7 +120,7 @@ async function run(browser) {
   await goto("/subscribe/");
   await page.uncheck("#allow-counts");
   assert.equal(await page.evaluate(() => localStorage.getItem("dsiva-counts-v1")), null);
-  await goto("/neuro-symbolic/lesson-4/");
+  await goto("/musings/outlive-their-meaning/");
   await page.clock.runFor(61000);
   assert.equal(events.length, 6);
   const plain = await preview(browser, false);
@@ -109,11 +128,12 @@ async function run(browser) {
   await plain.goto(origin + "/neuro-symbolic/lesson-1/");
   assert.equal(await plain.locator(".further a").first().isVisible(),true);
   assert.equal(await plain.locator("[data-reader]").isVisible(),false);
+  assert.equal(await plain.locator("a[data-watch] img").first().isVisible(),true);
   await plain.click(".nav-toggle");
   await plain.click(".nav a[href='/start/']");
   await plain.waitForURL(origin + "/start/");
   assert.deepEqual(failures, []);
-  console.log("Passed navigation, mobile, themes, save/resume, search, consent, cohort and no-script checks.");
+  console.log("Passed navigation, mobile, themes, save/resume, search, videos, consent, cohort and no-script checks.");
 }
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || "/usr/bin/google-chrome"});

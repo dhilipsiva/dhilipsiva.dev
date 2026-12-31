@@ -1,14 +1,19 @@
 {% extends "base.html" %}
+{% import "macros.html" as m %}
 {% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
 {% block description %}{{ page.description }}{% endblock description %}
+{% block head_extra %}<script defer src="{{ get_url(path="assets/watch.js", cachebust=true) | safe }}"></script>{% endblock head_extra %}
 {% block content %}
 <article class="container container--read guide">
   <header class="article-head">
     <a class="eyebrow" href="/neuro-symbolic/">← Neuro-Symbolic Lesson {{ page.extra.number }}</a>
     <h1>{{ page.extra.subject }}</h1>
-    <p class="path-links"><a class="q-btn q-btn--primary" href="{{ page.extra.video }}">Watch Lesson {{ page.extra.number }} on YouTube ↗</a>
-      <a href="/nibli-playground/">Open playground →</a></p>
   </header>
+  <div class="watch-row{% if page.extra.short %} watch-row--pair{% endif %}">
+    {{ m::video(item=page.extra.watch) }}
+    {% if page.extra.short %}{{ m::video(item=page.extra.short, short=true) }}{% endif %}
+  </div>
   <div class="prose">{{ page.content | safe }}</div>
+  <p class="path-links"><a href="{{ page.extra.watch.video }}">Watch on YouTube ↗</a><a href="/nibli-playground/">Open the Nibli playground →</a></p>
 </article>
 {% endblock content %}

@@ -8,7 +8,7 @@ const asset = (name, type) => "data:" + type + ";base64," + readFileSync(join(ro
 const labels = {
   musings:"Musings", books:"Books & ideas", music:"Music & film",
   "things-i-built":"Engineering", "neuro-symbolic":"Neuro-Symbolic Lessons",
-  lucy:"AI memory", updates:"What’s new", start:"Start here", subscribe:"Follow"
+  lucy:"AI memory", updates:"What’s new", start:"Start here", subscribe:"Follow", "rights-videos":"Videos"
 };
 
 async function render(page) {

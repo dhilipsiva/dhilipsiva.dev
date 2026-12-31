@@ -48,6 +48,29 @@
 .entry:hover h2, .recordings a:hover h2 { color: var(--link); }
 .recordings img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 18px; }
 .recordings { margin-bottom: 44px; }
+.watch-row { display: grid; gap: 16px; margin-block: 24px 36px; }
+.watch { margin: 0; min-width: 0; }
+.watch__screen { position: relative; display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: #0B0B10; }
+.watch--short { width: min(100%, 260px); }
+.watch--short .watch__screen { aspect-ratio: 9/16; }
+.watch__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Low and left, where neither thumbnail has words. */
+.watch__play { position: absolute; left: 14px; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 10px 18px 10px 13px; border-radius: 999px; background: var(--accent); color: var(--text-on-ember); font: 600 15px/1 var(--font-sans); }
+.watch__play svg { width: 18px; height: 18px; }
+.watch__screen:hover .watch__play { background: var(--accent-hover); }
+.watch figcaption { margin-top: 10px; font: 13px/1.6 var(--font-mono); color: var(--text-muted); }
+.guide :is(.watch-row, .episode) ~ .prose > * + :is(p, blockquote) { margin-top: 1.1em; }
+.guide :is(.watch-row, .episode) ~ .prose > h2 + p { margin-top: .6em; }
+@media(max-width: 500px) {
+  .watch__play { left: 50%; bottom: 5px; transform: translateX(-50%); padding: 7px 13px 7px 9px; font-size: 13px; }
+  .watch__play svg { width: 14px; height: 14px; }
+  .guide .prose table :is(th, td) { padding-inline: 6px; }
+}
+@media(min-width: 760px) {
+  /* A 16:9 picture and a 9:16 picture of the same height. */
+  .watch-row--pair { grid-template-columns: 316fr 100fr; width: min(calc(100vw - 80px), 960px); margin-left: calc(50% - min(calc(100vw - 80px), 960px) / 2); }
+  .watch-row--pair .watch--short { width: 100%; }
+}
 .follow { padding: clamp(18px,3vw,36px); border-left: 3px solid var(--accent); background: var(--bg-raised); }
 .follow .path-links { margin-bottom: 0; }
 .guide .article-head .eyebrow { display: block; margin-bottom: 18px; color: var(--link); }
@@ -55,7 +78,7 @@
 .guide .article-head h1 { text-wrap: balance; }
 .guide .article-head .lead { max-width: 60ch; }
 .guide .prose table { display: block; overflow-x: auto; }
-.guide .prose :is(th,td) { padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+.guide .prose :is(th,td) { overflow-wrap: normal; padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
 .guide .prose h2, .guide :target { scroll-margin-top: 90px; }
 .reading-end { padding-top: 0; }
 .further { display: grid; gap: 16px; border-top: 1px solid var(--border-subtle); padding: 30px 0; }

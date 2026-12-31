@@ -8,13 +8,13 @@ I'm dhilipsiva, a software architect in Bangalore. I like taking an idea apart, 
 
 ## Run an idea
 
-Two notes say a parcel was packed and a parcel was labelled. The hard part is knowing whether they describe the same parcel. [Follow the six Neuro-Symbolic Lessons](/neuro-symbolic/) or [try the Nibli demo](/nibli/) and inspect a proof.
+A note says a tent passed inspection, but not which one. A language model reads it and sometimes fills in a name, and the next step can’t tell that guess from a fact. [Watch the first Neuro-Symbolic Lesson](/neuro-symbolic/lesson-1/), or [try the Nibli demo](/nibli/) and inspect a proof.
 
 If you're more curious about memory than logic, [meet Lucy](/lucy/). Her room runs here in your browser. [Read how her memory works](/things-i-built/lucy/) and [see how Casnu handles disagreement](/things-i-built/casnu/).
 
 ## Read a life
 
-A child is born. Nobody has yet agreed to look after her. [Meet Nell in the first chapter](/rights-nobody-has-to-earn/read/01-the-child-with-nobody/) of *The Rights Nobody Has to Earn*. [The companion](/rights-nobody-has-to-earn/) lets you change the record and examine what the book's rules imply for her.
+A child is born. Nobody has yet agreed to look after her. [Meet Nell in the first chapter](/rights-nobody-has-to-earn/read/01-the-child-with-nobody/) of *The Rights Nobody Has to Earn*. [The companion](/rights-nobody-has-to-earn/) lets you change the record and examine what the book's rules imply for her. There’s also [a five-minute video about her](/rights-videos/).
 
 For a shorter read, [On building things that outlive their meaning](/musings/outlive-their-meaning/) is about the reasons I keep making things.
 
