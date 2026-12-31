@@ -77,6 +77,24 @@ async function run(browser) {
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, path);
   }
+  // Ask the Nibli demo everything it offers. The real engine answers, and every proof step has words.
+  page.setDefaultTimeout(30000);
+  await goto("/nibli/");
+  let asked = 0;
+  for (const name of ["syllogism", "gdpr", "drug-interactions"]) {
+    await page.click(".nibli-tab[data-kb=" + name + "]");
+    await page.waitForSelector(".nibli-tab[data-kb=" + name + "]:enabled");
+    for (const button of await page.locator(".nibli-qbtn").all()) {
+      const query = (await button.textContent()).split(" · ")[0];
+      await button.click();
+      await page.waitForFunction(q => document.querySelector("#result-query").textContent === "? " + q, query);
+      assert.match(await page.textContent("#result-badge"), /^(TRUE|FALSE)$/, query);
+      assert.doesNotMatch(await page.textContent("#nibli-result"), /undefined|\[object/, query);
+      asked++;
+    }
+  }
+  assert.equal(asked, 11);
+  page.setDefaultTimeout(5000);
   await goto("/musings/");
   await page.getByRole("navigation",{name:"Pagination"}).getByText("2",{exact:true}).click();
   await page.waitForURL(origin + "/musings/page/2/");
@@ -133,7 +151,7 @@ async function run(browser) {
   await plain.click(".nav a[href='/start/']");
   await plain.waitForURL(origin + "/start/");
   assert.deepEqual(failures, []);
-  console.log("Passed navigation, mobile, themes, save/resume, search, videos, consent, cohort and no-script checks.");
+  console.log("Passed navigation, mobile, themes, save/resume, search, videos, Nibli demo, consent, cohort and no-script checks.");
 }
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || "/usr/bin/google-chrome"});

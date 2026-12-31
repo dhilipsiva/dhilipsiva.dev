@@ -233,7 +233,12 @@ const RULE_LABELS = {
 };
 
 function stepLabel(rule) {
-  const term = t => t ? (t.value !== null && t.value !== undefined ? t.value : t.number) : '';
+  // The engine sends {constant: …}, {variable: …}, {description: …}, {number: …} or 'unspecified'.
+  const term = t => {
+    if (!t || t === 'unspecified') return 'something';
+    const [kind, value] = Object.entries(t)[0];
+    return ({ variable: '?', description: 'the ' }[kind] || '') + value;
+  };
   switch (rule.type) {
     case 'asserted':   return `Fact: ${rule.fact}`;
     case 'derived':    return `Rule (${rule.label}): ${rule.fact}`;
@@ -241,7 +246,7 @@ function stepLabel(rule) {
     case 'exists_witness': return `Exists: ${rule.var} = ${term(rule.term)}`;
     case 'rule_attempt_failed': return `Rule (${rule.rule_label}) failed: ${rule.failed_condition}`;
     case 'predicate_not_found': return `Not found: ${rule.predicate}`;
-    case 'forall_counterexample': return `∀ counterexample: ${term(rule.entity)}`;
+    case 'forall_counterexample': return `∀ counterexample: ${term(rule.entity?.term)}`;
     default: return RULE_LABELS[rule.type] || rule.type;
   }
 }
